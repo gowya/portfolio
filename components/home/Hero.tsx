@@ -51,7 +51,7 @@ export default function Hero() {
       className="relative min-h-screen flex flex-col justify-end pb-20 pt-36 px-6"
       style={{
         backgroundColor: 'var(--hero-bg)',
-        backgroundImage: 'var(--hero-photo-overlay), url(/hero-bg.jpg)',
+        backgroundImage: 'var(--hero-photo-overlay)',
         backgroundSize: 'cover',
         backgroundPosition: 'center',
       }}

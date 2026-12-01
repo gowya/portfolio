@@ -22,6 +22,7 @@ scripts/      smoke-test.js
 | `npm run check` | lint (zéro warning toléré) + typage TypeScript |
 | `npm run build` | build de production |
 | `npm run smoke` | vérifie que chaque page publique répond en 200 (serveur lancé sur le port 3000) |
+| `npm run og-image` | régénère `public/og-image.png` (image de partage) : à relancer si le titre ou l'accroche de l'accueil change |
 
 ## Avant de dire "c'est fait"
 
