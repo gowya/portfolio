@@ -1,15 +1,15 @@
 import type { AboutContent, Lang } from './types'
 
 const ABOUT_FR: AboutContent = {
-  bio: "Product Designer, 6 ans en SaaS B2B, dont 3,5 chez Waalaxy où j'ai construit le design system WAATOM de zéro. Depuis mai 2026, je conçois et je code en freelance, avec l'IA branchée sur mes design systems.\n\nMon point d'entrée c'est toujours l'utilisateur : ce qu'il fait, ce qu'il évite, ce qu'il ne sait pas encore formuler. C'est là que se cachent les décisions qui font bouger les chiffres.\n\nPoppy, lui, a gardé son badge du bureau et réclame toujours son accès Figma.",
+  bio: "Product Designer depuis 6 ans, dont 3,5 chez Waalaxy, où j'ai construit le design system WAATOM de zéro. Depuis mai 2026, je conçois et je code en freelance : les parcours que je repense arrivent directement dans le code.\n\nMon point d'entrée c'est toujours l'utilisateur : ce qu'il fait, ce qu'il évite, ce qu'il ne sait pas encore formuler. C'est là que se cachent les décisions qui font bouger les chiffres.\n\nPoppy, lui, a gardé son badge du bureau et réclame toujours son accès Figma.",
   experiences: [
     {
       id: 'e0',
       company: 'Freelance · Montpellier & remote',
-      role: 'Product Designer & AI Builder',
+      role: 'Product Designer & Design Engineer',
       period: 'Mai 2026 → aujourd\'hui',
       description:
-        "Conception et développement de produits numériques pour des startups et des TPE, de la recherche utilisateur à la mise en ligne. Vela, un SaaS de gestion de patientèle pour psys et coachs, conçu et codé en solo. Un design system branché sur Claude Code via MCP : le front généré respecte tokens et composants sans correction à la main.",
+        "Conception et développement de produits numériques pour des startups et des TPE, de la recherche utilisateur à la mise en ligne. Vela, un SaaS de gestion de patientèle pour psys et coachs, conçu et codé en solo. Un design system relié au code : le front respecte tokens et composants sans correction à la main.",
     },
     {
       id: 'e1',
@@ -73,15 +73,15 @@ const ABOUT_FR: AboutContent = {
 }
 
 const ABOUT_EN: AboutContent = {
-  bio: "Product Designer, 6 years in B2B SaaS, including 3.5 at Waalaxy where I built the WAATOM design system from scratch. Since May 2026, I design and code as a freelancer, with AI plugged straight into my design systems.\n\nI always start with the user: what they do, what they avoid, what they can't quite put into words yet. That's where the decisions that move the numbers are hiding.\n\nPoppy, my dog, kept his office badge and still insists on his own Figma seat.",
+  bio: "Product Designer for 6 years, including 3.5 at Waalaxy, where I built the WAATOM design system from scratch. Since May 2026, I design and code as a freelancer: the journeys I redesign land straight in the code.\n\nI always start with the user: what they do, what they avoid, what they can't quite put into words yet. That's where the decisions that move the numbers are hiding.\n\nPoppy, my dog, kept his office badge and still insists on his own Figma seat.",
   experiences: [
     {
       id: 'e0',
       company: 'Freelance · Montpellier & remote',
-      role: 'Product Designer & AI Builder',
+      role: 'Product Designer & Design Engineer',
       period: 'May 2026 → present',
       description:
-        "Designing and building digital products for startups and small businesses, from user research to launch. Vela, a practice management SaaS for psychologists and coaches, designed and coded solo. A design system plugged into Claude Code through MCP: generated front-end code respects tokens and components with no manual fixing.",
+        "Designing and building digital products for startups and small businesses, from user research to launch. Vela, a practice management SaaS for psychologists and coaches, designed and coded solo. A design system wired to the code: the front end respects tokens and components with no manual fixing.",
     },
     {
       id: 'e1',

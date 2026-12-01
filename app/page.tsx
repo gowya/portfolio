@@ -4,7 +4,7 @@ import FeaturedProjects from '@/components/home/FeaturedProjects'
 import AboutCTA from '@/components/home/AboutCTA'
 
 export const metadata: Metadata = {
-  title: 'Margaux Francillard • Product Designer qui vibecode',
+  title: 'Margaux Francillard • Product Designer & Lead Design System',
   alternates: { canonical: '/' },
 }
 

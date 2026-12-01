@@ -92,7 +92,7 @@ export default function Hero() {
             </span>
           </span>
 
-          {/* Line 2: Designer + QUI VIBECODE inline on md+, stacked on mobile */}
+          {/* Line 2: Designer + SAAS B2B inline on md+, stacked on mobile */}
           <span className="block" style={{ overflow: 'visible', paddingBottom: '0.2em' }}>
             <span className="hero-line flex flex-wrap md:flex-nowrap md:justify-start" style={{ overflow: 'visible', alignItems: 'flex-end' }}>
               <span
