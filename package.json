@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "check": "npm run lint && npm run typecheck",
     "smoke": "node scripts/smoke-test.js",
+    "og-image": "node scripts/generate-og-image.mjs",
     "smoke:prod": "node scripts/smoke-test.js https://portfolio-gilt-two-umm2k0jmsh.vercel.app"
   },
   "dependencies": {
