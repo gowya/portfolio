@@ -69,6 +69,13 @@ export const vivement: LocalizedProject = {
             text: "Ce premier choix prépare tout le reste : le tutoiement ou le vouvoiement, un exemple de programme, un décor et les rubriques les plus utiles. Personne ne commence devant une page vide.",
           },
           {
+            type: 'video',
+            src: '/projects/vivement/hero-maries.mp4',
+            poster: '/projects/vivement/hero-maries-poster.webp',
+            autoplay: true,
+            caption: "L'invitation du mariage : les mariés dansent sur leur boîte à musique",
+          },
+          {
             type: 'img',
             src: '/projects/vivement/evenements.webp',
             caption: "Cinq points de départ : anniversaire, mariage, baptême, EVJF et soirée d'équipe",
@@ -245,6 +252,13 @@ export const vivement: LocalizedProject = {
           {
             type: 'p',
             text: 'That first choice prepares everything else: the informal or formal tone, a sample schedule, a set of scenery and the most useful sections. Nobody starts with a blank page.',
+          },
+          {
+            type: 'video',
+            src: '/projects/vivement/hero-maries.mp4',
+            poster: '/projects/vivement/hero-maries-poster.webp',
+            autoplay: true,
+            caption: 'The wedding invitation: the couple dancing on their music box',
           },
           {
             type: 'img',
