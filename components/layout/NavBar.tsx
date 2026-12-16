@@ -4,21 +4,11 @@ import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import gsap from 'gsap'
+import ColorSwatchIcon from '@/components/ui/ColorSwatchIcon'
 import { useLang } from '@/lib/i18n'
+import { prefersReducedMotion } from '@/lib/motion'
 import { BOOKING_URL } from '@/lib/links'
-
-type Theme = 'dark' | 'light'
-
-function ColorSwatchIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M10 4.5V18C10 19.08 9.56 20.07 8.86 20.79L8.82 20.83C8.73 20.92 8.63 21.01 8.54 21.08C8.24 21.34 7.9 21.54 7.55 21.68C7.44 21.73 7.33 21.77 7.22 21.81C6.83 21.94 6.41 22 6 22C5.73 22 5.46 21.97 5.2 21.92C5.07 21.89 4.94 21.86 4.81 21.82C4.65 21.77 4.5 21.72 4.35 21.65C4.06 21.51 3.79 21.35 3.54 21.16L3.53 21.15C3.4 21.05 3.28 20.95 3.17 20.83C3.06 20.71 2.95 20.59 2.84 20.46C2.65 20.21 2.49 19.94 2.35 19.66C2.28 19.49 2.23 19.34 2.18 19.19C2.14 19.06 2.11 18.93 2.08 18.8C2.03 18.54 2 18.27 2 18V4.5C2 3 3 2 4.5 2H7.5C9 2 10 3 10 4.5Z" />
-      <path d="M22 16.5V19.5C22 21 21 22 19.5 22H6C6.41 22 6.83 21.94 7.22 21.81C7.33 21.77 7.44 21.73 7.55 21.68C7.9 21.54 8.24 21.34 8.54 21.08C8.63 21.01 8.73 20.92 8.82 20.83L8.86 20.79L15.66 14H19.5C21 14 22 15 22 16.5Z" />
-      <path d="M18.37 11.29L15.66 14L8.86 20.79C9.56 20.07 10 19.08 10 18V8.34L12.71 5.63C13.77 4.57 15.19 4.57 16.25 5.63L18.37 7.75C19.43 8.81 19.43 10.23 18.37 11.29Z" />
-      <circle cx="6" cy="18" r="1" fill="currentColor" stroke="none" />
-    </svg>
-  )
-}
+import { useBackdropTone, type Tone as Theme } from '@/lib/useBackdropTone'
 
 function SunIcon() {
   return (
@@ -70,6 +60,10 @@ const NAV_ITEMS = [
   { href: '/pricing', key: 'pricing' },
 ] as const
 
+// The current language is underlined: on glass, colour alone isn't readable enough
+const LANG_ON = 'text-text font-semibold underline decoration-accent decoration-2 underline-offset-4'
+const LANG_OFF = 'text-muted font-normal hover:text-text'
+
 function LangToggle() {
   const { lang, setLang } = useLang()
   return (
@@ -79,7 +73,7 @@ function LangToggle() {
         onClick={() => setLang('fr')}
         aria-pressed={lang === 'fr'}
         className={`px-1 transition-colors ${
-          lang === 'fr' ? 'text-accent font-semibold' : 'text-muted font-normal hover:text-text'
+          lang === 'fr' ? LANG_ON : LANG_OFF
         }`}
       >
         FR
@@ -90,7 +84,7 @@ function LangToggle() {
         onClick={() => setLang('en')}
         aria-pressed={lang === 'en'}
         className={`px-1 transition-colors ${
-          lang === 'en' ? 'text-accent font-semibold' : 'text-muted font-normal hover:text-text'
+          lang === 'en' ? LANG_ON : LANG_OFF
         }`}
       >
         EN
@@ -105,6 +99,8 @@ export default function NavBar() {
   const [scrolled, setScrolled] = useState(false)
   const [theme, setTheme] = useState<Theme>('dark')
   const [menuOpen, setMenuOpen] = useState(false)
+  const headerRef = useRef<HTMLElement>(null)
+  const tone = useBackdropTone(headerRef, theme, scrolled)
   const overlayRef = useRef<HTMLDivElement>(null)
   const menuLinksRef = useRef<HTMLDivElement>(null)
 
@@ -132,9 +128,9 @@ export default function NavBar() {
 
     if (menuOpen) {
       document.body.style.overflow = 'hidden'
-      overlay.style.pointerEvents = 'auto'
-      gsap.fromTo(overlay, { opacity: 0 }, { opacity: 1, duration: 0.25, ease: 'power2.out' })
-      if (links) {
+      // autoAlpha also toggles visibility: the closed menu stays out of keyboard reach
+      gsap.fromTo(overlay, { autoAlpha: 0 }, { autoAlpha: 1, duration: prefersReducedMotion() ? 0 : 0.25, ease: 'power2.out', overwrite: true })
+      if (links && !prefersReducedMotion()) {
         gsap.fromTo(
           links.children,
           { opacity: 0, x: 20 },
@@ -142,17 +138,22 @@ export default function NavBar() {
         )
       }
     } else {
-      overlay.style.pointerEvents = 'none'
       document.body.style.overflow = ''
-      gsap.to(overlay, {
-        opacity: 0,
-        duration: 0.2,
-        ease: 'power2.in',
-      })
+      gsap.to(overlay, { autoAlpha: 0, duration: prefersReducedMotion() ? 0 : 0.2, ease: 'power2.in', overwrite: true })
+      return
     }
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
   }, [menuOpen])
 
   const closeMenu = () => setMenuOpen(false)
+
+  // A case study keeps its section highlighted
+  const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href))
 
   const toggleTheme = () => {
     const next: Theme = theme === 'dark' ? 'light' : 'dark'
@@ -166,18 +167,17 @@ export default function NavBar() {
   return (
     <>
       <header
+        ref={headerRef}
+        // The glass takes the theme of what is behind it, which can differ from the page's
+        data-theme={scrolled ? tone : undefined}
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled ? 'py-3 backdrop-blur-[20px]' : 'py-5'
+          scrolled ? 'py-3 glass border-b' : 'py-5'
         }`}
-        style={scrolled ? {
-          background: 'var(--nav-scrolled-bg)',
-          borderBottom: '1px solid var(--nav-scrolled-border)',
-        } : undefined}
       >
-        <nav className="max-w-6xl mx-auto px-6 flex items-center justify-between">
+        <nav className="page-column flex items-center justify-between">
           <Link
             href="/"
-            className="font-bold text-sm tracking-tight text-text hover:text-accent transition-colors"
+            className="font-bold text-sm tracking-tight text-text decoration-accent decoration-2 underline-offset-4 hover:underline"
           >
             MF
           </Link>
@@ -188,10 +188,11 @@ export default function NavBar() {
               <li key={href}>
                 <Link
                   href={href}
+                  aria-current={isActive(href) ? 'page' : undefined}
                   className={`px-4 py-2 text-sm rounded-full transition-colors ${
-                    pathname === href
-                      ? 'text-text bg-surface'
-                      : 'text-muted hover:text-text'
+                    isActive(href)
+                      ? 'font-medium text-text bg-surface'
+                      : 'text-muted hover:text-text hover:bg-surface/60'
                   }`}
                 >
                   {t.nav[key]}
@@ -222,9 +223,9 @@ export default function NavBar() {
               href={BOOKING_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-bg bg-accent rounded-full hover:bg-accent-dim transition-colors"
+              className="btn-primary px-4 py-2 ml-2"
             >
-              {t.nav.talk}
+              {t.bookCall}
             </a>
           </div>
 
@@ -235,21 +236,21 @@ export default function NavBar() {
               href="/design-system"
               aria-label={t.nav.designSystem}
               title={t.nav.designSystem}
-              className="p-2 rounded-full text-muted hover:text-accent transition-colors"
+              className="p-2 rounded-full text-muted hover:text-accent hover:bg-surface transition-colors"
             >
               <ColorSwatchIcon />
             </Link>
             <button
               onClick={toggleTheme}
               aria-label={theme === 'dark' ? t.nav.toLight : t.nav.toDark}
-              className="p-2 rounded-full text-muted hover:text-text transition-colors"
+              className="p-2 rounded-full text-muted hover:text-text hover:bg-surface transition-colors"
             >
               {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
             </button>
             <button
               onClick={() => setMenuOpen(true)}
               aria-label={t.nav.openMenu}
-              className="p-2 rounded-full text-text hover:text-accent transition-colors"
+              className="p-2 rounded-full text-text hover:text-accent hover:bg-surface transition-colors"
             >
               <BurgerIcon />
             </button>
@@ -261,7 +262,7 @@ export default function NavBar() {
       <div
         ref={overlayRef}
         className="fixed inset-0 z-[100] flex flex-col md:hidden"
-        style={{ background: 'var(--bg)', opacity: 0, pointerEvents: 'none' }}
+        style={{ background: 'var(--bg)', opacity: 0, visibility: 'hidden' }}
         aria-modal="true"
         role="dialog"
         aria-label={t.nav.navMenu}
@@ -312,8 +313,9 @@ export default function NavBar() {
               key={href}
               href={href}
               onClick={closeMenu}
+              aria-current={isActive(href) ? 'page' : undefined}
               className={`text-3xl font-medium transition-colors ${
-                pathname === href ? 'text-accent' : 'text-text hover:text-accent'
+                isActive(href) ? 'text-accent' : 'text-text hover:text-accent'
               }`}
             >
               {t.nav[key]}
@@ -325,9 +327,9 @@ export default function NavBar() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={closeMenu}
-            className="mt-4 inline-flex items-center gap-1.5 px-6 py-3 text-sm font-medium text-bg bg-accent rounded-full hover:bg-accent-dim transition-colors"
+            className="btn-primary mt-4"
           >
-            {t.nav.talk}
+            {t.bookCall}
           </a>
         </div>
       </div>

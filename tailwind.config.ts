@@ -24,26 +24,15 @@ const config: Config = {
       fontFamily: {
         sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
         display: ['var(--font-sans)', 'system-ui', 'sans-serif'],
-        serif: ['var(--font-sans)', 'system-ui', 'sans-serif'],
-        grotesk: ['var(--font-grotesk)', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-italiana)', 'Georgia', 'serif'],
       },
       boxShadow: {
         glow: '0 0 40px rgb(var(--color-accent) / 0.15)',
-        'glow-lg': '0 0 70px rgb(var(--color-accent) / 0.24)',
       },
       fontSize: {
         '7xl': ['4.5rem', { lineHeight: '1.05', letterSpacing: '-0.03em' }],
         '8xl': ['6rem', { lineHeight: '1', letterSpacing: '-0.04em' }],
         '9xl': ['8rem', { lineHeight: '0.95', letterSpacing: '-0.05em' }],
-      },
-      animation: {
-        'fade-in': 'fadeIn 0.6s ease forwards',
-      },
-      keyframes: {
-        fadeIn: {
-          from: { opacity: '0', transform: 'translateY(8px)' },
-          to: { opacity: '1', transform: 'translateY(0)' },
-        },
       },
     },
   },
