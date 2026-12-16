@@ -15,7 +15,7 @@ export const vivement: LocalizedProject = {
     caseStudyUrl: 'https://vivement.vercel.app',
     featured: false,
     role: 'Product Designer · design & code',
-    company: 'Projet perso',
+    company: 'Projet perso, open source',
     period: 'Oct. à déc. 2026',
     status: 'Prototype interactif en ligne',
     decisions: [
@@ -36,11 +36,90 @@ export const vivement: LocalizedProject = {
       "J'ai conçu et codé un site d'invitation pour un anniversaire, puis un autre pour un mariage. À chaque fois, je récupérais les infos, je réglais le site et je choisissais le style. Vivement confie ces étapes à la personne qui organise : elle répond à quelques questions, choisit une ambiance et voit son site se composer sous ses yeux.",
     sections: [
       {
+        title: 'Le point de départ : un anniversaire',
+        blocks: [
+          {
+            type: 'p',
+            text: "Inviter, c'est souvent un message dans un groupe WhatsApp et un 👍 en réponse. L'organisateur remonte le fil pour compter, relance, et garde en tête qui ramène quoi. Pour les 18 ans d'une proche, j'ai voulu que l'invitation soit le premier moment de la fête.",
+          },
+          {
+            type: 'quote',
+            text: "Si l'invitation c'est ça, ça va être quoi le jour J ?",
+          },
+          {
+            type: 'p',
+            text: "Le lien circule sur WhatsApp, donc tout est pensé pour le pouce. Le ciel passe du jour à la nuit au fil du scroll, la boule disco en 3D suit l'inclinaison du téléphone, et un tap sur un cocktail ouvre une carte du bar cachée.",
+          },
+          {
+            type: 'video',
+            src: '/projects/vivement/anniversaire-scroll.mp4',
+            poster: '/projects/vivement/anniversaire-scroll-poster.webp',
+            autoplay: true,
+            caption: 'Les 30 ans de Camille, une fête fictive : le ciel raconte la soirée, du plein jour à la nuit étoilée',
+          },
+          {
+            type: 'img',
+            src: '/projects/vivement/anniversaire-bar.webp',
+            caption: 'La surprise cachée : la carte du bar et ses 20 cocktails dessinés',
+          },
+          {
+            type: 'p',
+            text: "Répondre prend 10 secondes : un prénom, un tap, des confettis. L'invité voit ensuite qui vient, choisit ce qu'il ramène et ajoute ses sons à la playlist.",
+          },
+          {
+            type: 'img',
+            src: '/projects/vivement/anniversaire-telephones.webp',
+            caption: "Côté invités : le premier écran, la liste des présents, qui ramène quoi et la playlist",
+          },
+          {
+            type: 'p',
+            text: "Celui qui organise retrouve tout sur une seule page, protégée par un mot de passe : les oui, les peut-être et les non, la liste des courses avec une limite par chose, et qui a proposé quel son.",
+          },
+          {
+            type: 'img',
+            src: '/projects/vivement/anniversaire-admin.webp',
+            caption: "Côté organisateur : les réponses, qui ramène quoi et la playlist",
+          },
+        ],
+      },
+      {
+        title: 'Une vraie fête, puis un modèle',
+        blocks: [
+          {
+            type: 'p',
+            text: "Concevoir pour de vrais invités oblige à trancher vite : j'ai retiré les effets qui déroutaient quand ils ne marchaient pas du premier coup. Le reste tient à des choix qu'on ne voit pas.",
+          },
+          {
+            type: 'list',
+            items: [
+              "Vie privée : l'adresse s'affiche après un oui ou un peut-être. La playlist reste anonyme pour les invités.",
+              "Légèreté : les polices passent de 221 à 99 ko, et la boule en 3D est calculée seulement quand elle est à l'écran.",
+              "Accessibilité : les animations s'arrêtent avec « réduire les animations », et la boule a une version simple pour les appareils sans 3D.",
+              "Démo sans risque : chaque visiteur essaie tout sans voir ce que tapent les autres, et ses ajouts s'effacent au bout de deux jours.",
+            ],
+          },
+          {
+            type: 'p',
+            text: "J'ai ensuite transformé ce site en modèle open source, RSVP Party. Un fichier règle la date, le lieu, les rubriques et les textes. Un thème règle les couleurs, les polices, l'animation et le ton. C'est un petit design system : le commun d'un côté, ce qui est propre à une fête de l'autre.",
+          },
+          {
+            type: 'link',
+            href: 'https://rsvp-party-demo.vercel.app',
+            label: "Essayer l'invitation de Camille",
+          },
+          {
+            type: 'link',
+            href: 'https://github.com/gowya/rsvp-party',
+            label: 'Voir le code sur GitHub',
+          },
+        ],
+      },
+      {
         title: 'Le problème : il fallait passer par moi',
         blocks: [
           {
             type: 'p',
-            text: "Mon premier modèle était déjà personnalisable, à condition de savoir coder. La date, le lieu, les rubriques et les textes se réglaient dans un fichier. Pour le mariage, j'ai envoyé un questionnaire au couple, puis j'ai reporté les réponses dans ce fichier.",
+            text: "Ce modèle était personnalisable, à condition de savoir coder. Pour le mariage, j'ai envoyé un questionnaire au couple, puis j'ai reporté les réponses dans le fichier de réglages.",
           },
           {
             type: 'callout',
@@ -169,6 +248,7 @@ export const vivement: LocalizedProject = {
               "À essayer aussi : une vraie invitation, celle d'une fête fictive, côté invité et côté organisateur.",
               'Déjà codé pour les deux premiers sites : les réponses, les régimes, les chambres et « qui ramène quoi ».',
               "À construire : la publication du site à la fin de la création, le paiement et l'espace agence.",
+              "À imaginer ensuite : un sondage de dates pour un EVJF, des pronostics pour une naissance, « trouve ta table » pour un mariage et des indices à débloquer avant le jour J.",
             ],
           },
           {
@@ -200,7 +280,7 @@ export const vivement: LocalizedProject = {
     caseStudyUrl: 'https://vivement.vercel.app',
     featured: false,
     role: 'Product Designer · design & code',
-    company: 'Personal project',
+    company: 'Personal project, open source',
     period: 'Oct to Dec 2026',
     status: 'Interactive prototype live (in French)',
     decisions: [
@@ -221,11 +301,90 @@ export const vivement: LocalizedProject = {
       'I designed and coded an invitation site for a birthday, then another for a wedding. Each time, I collected the details, set up the site and chose the style. Vivement (French for "can\'t wait") hands those steps to the host: they answer a few questions, pick a mood and watch their site come together.',
     sections: [
       {
+        title: 'Where it started: a birthday',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Inviting people often means a message in a WhatsApp group and a 👍 in reply. The host scrolls back to count, chases people, and remembers who brings what. For a relative\'s 18th birthday, I wanted the invitation to be the first moment of the party.',
+          },
+          {
+            type: 'quote',
+            text: 'If this is the invitation, what will the party be like?',
+          },
+          {
+            type: 'p',
+            text: 'The link travels over WhatsApp, so everything is designed for the thumb. The sky goes from day to night as you scroll, the 3D disco ball follows the tilt of the phone, and tapping a cocktail opens a hidden bar menu.',
+          },
+          {
+            type: 'video',
+            src: '/projects/vivement/anniversaire-scroll.mp4',
+            poster: '/projects/vivement/anniversaire-scroll-poster.webp',
+            autoplay: true,
+            caption: "Camille's 30th, a fictional party: the sky tells the story of the evening, from daylight to a starry night",
+          },
+          {
+            type: 'img',
+            src: '/projects/vivement/anniversaire-bar.webp',
+            caption: 'The hidden surprise: the bar menu and its 20 drawn cocktails',
+          },
+          {
+            type: 'p',
+            text: 'Replying takes 10 seconds: a first name, a tap, confetti. Guests then see who is coming, choose what to bring and add their tracks to the playlist.',
+          },
+          {
+            type: 'img',
+            src: '/projects/vivement/anniversaire-telephones.webp',
+            caption: 'For guests: the first screen, the guest list, who brings what and the playlist',
+          },
+          {
+            type: 'p',
+            text: 'The host finds everything on a single page, behind a password: the yes, maybe and no replies, the shopping list with a cap per item, and who suggested which track.',
+          },
+          {
+            type: 'img',
+            src: '/projects/vivement/anniversaire-admin.webp',
+            caption: 'For the host: replies, who brings what and the playlist',
+          },
+        ],
+      },
+      {
+        title: 'A real party, then a template',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Designing for real guests forces quick calls: I removed the effects that confused people when they did not work the first time. The rest comes down to choices you do not see.',
+          },
+          {
+            type: 'list',
+            items: [
+              'Privacy: the address appears after a yes or a maybe. The playlist stays anonymous for guests.',
+              'Weight: fonts went from 221 to 99 KB, and the 3D ball is rendered only when it is on screen.',
+              'Accessibility: animations stop with "reduce motion", and the ball has a simple version for devices without 3D.',
+              'A risk-free demo: every visitor can try everything without seeing what others type, and their additions are wiped after two days.',
+            ],
+          },
+          {
+            type: 'p',
+            text: 'I then turned this site into an open source template, RSVP Party. One file sets the date, the venue, the sections and the copy. A theme sets the colours, the fonts, the animation and the tone. It is a small design system: what is shared on one side, what belongs to a party on the other.',
+          },
+          {
+            type: 'link',
+            href: 'https://rsvp-party-demo.vercel.app',
+            label: "Try Camille's invitation (in French)",
+          },
+          {
+            type: 'link',
+            href: 'https://github.com/gowya/rsvp-party',
+            label: 'See the code on GitHub',
+          },
+        ],
+      },
+      {
         title: 'The problem: everything went through me',
         blocks: [
           {
             type: 'p',
-            text: 'My first template could already be customised, as long as you knew how to code. The date, the venue, the sections and the copy were set in a file. For the wedding, I sent the couple a questionnaire, then copied their answers into that file.',
+            text: 'This template could be customised, as long as you knew how to code. For the wedding, I sent the couple a questionnaire, then copied their answers into the settings file.',
           },
           {
             type: 'callout',
@@ -354,6 +513,7 @@ export const vivement: LocalizedProject = {
               'Also ready to try: a real invitation, for a fictional party, as a guest and as the host.',
               'Already coded for the first two sites: replies, diets, rooms and "who brings what".',
               'Left to build: publishing the site at the end of the creation flow, payment and the agency workspace.',
+              'Ideas for later: a date poll for a hen party, predictions for a birth, "find your table" for a wedding and clues to unlock before the day.',
             ],
           },
           {
