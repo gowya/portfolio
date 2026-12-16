@@ -2,9 +2,9 @@ import type { Metadata } from 'next'
 import ProjectsView from '@/components/projects/ProjectsView'
 
 export const metadata: Metadata = {
-  title: 'Projets',
+  title: 'Études de cas UX pour SaaS',
   description:
-    'Tous mes projets de product design : interfaces IA, design systems, discovery.',
+    'Des SaaS créés ou améliorés, racontés du problème au résultat : essai gratuit, passage à un plan payant, connexion LinkedIn, design system.',
   alternates: { canonical: '/projects' },
 }
 

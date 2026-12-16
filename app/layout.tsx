@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Inter, Italiana, Space_Grotesk } from 'next/font/google'
+import { Inter, Italiana } from 'next/font/google'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
@@ -16,13 +16,6 @@ const inter = Inter({
   display: 'swap',
 })
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ['latin'],
-  variable: '--font-grotesk',
-  display: 'swap',
-  weight: ['400', '500', '600'],
-})
-
 const italiana = Italiana({
   subsets: ['latin'],
   variable: '--font-italiana',
@@ -33,18 +26,18 @@ const italiana = Italiana({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Margaux Francillard • Product & System Designer SaaS B2B',
+    default: 'Product Designer freelance pour SaaS B2B | Margaux Francillard',
     template: '%s | Margaux Francillard',
   },
   description:
-    'Product Designer & Lead Design System basée à Montpellier. 3,5 ans chez Waalaxy, freelance depuis 2026. Je conçois des interfaces qui convertissent et des design systems qui tiennent dans la durée.',
+    'Senior Product Designer freelance, à Montpellier et à distance. Je vous aide à créer votre SaaS ou à améliorer celui que vous avez, avec votre équipe et vos devs.',
   keywords: [
     'product designer SaaS B2B',
-    'lead design system',
+    'audit UX SaaS',
     'product designer Montpellier',
     'UX designer SaaS',
     'design system Figma',
-    'design engineer',
+    'product designer freelance',
     'Margaux Francillard',
   ],
   authors: [{ name: 'Margaux Francillard' }],
@@ -52,17 +45,13 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'fr_FR',
-    url: SITE_URL,
     siteName: 'Margaux Francillard',
-    title: 'Margaux Francillard • Product & System Designer SaaS B2B',
-    description:
-      'Product Designer & Lead Design System basée à Montpellier. Interfaces qui convertissent, design systems qui tiennent dans la durée.',
     images: [
       {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Margaux Francillard, Product Designer et Lead Design System',
+        alt: 'Margaux Francillard, Senior Product Designer pour SaaS B2B',
       },
     ],
   },
@@ -71,6 +60,8 @@ export const metadata: Metadata = {
     follow: true,
     googleBot: { index: true, follow: true, 'max-image-preview': 'large' },
   },
+  // Proves ownership of the site to Google Search Console. Removing it revokes the access.
+  verification: { google: 'f7uYpugW95-FBZP3uKXbIVvYQHFCmhmiXx9aCmHbFb0' },
 }
 
 export default function RootLayout({
@@ -79,7 +70,8 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="fr" className={`${inter.variable} ${spaceGrotesk.variable} ${italiana.variable}`}>
+    // The inline script below sets data-theme before React loads
+    <html lang="fr" suppressHydrationWarning className={`${inter.variable} ${italiana.variable}`}>
       <head>
         {/* Runs before first paint: prevents flash of wrong theme */}
         <script
