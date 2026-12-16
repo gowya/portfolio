@@ -7,15 +7,15 @@ export const vivement: LocalizedProject = {
     slug: 'vivement',
     title: 'Vivement : chacun crée le site de son événement',
     seoTitle: "Créer un site d'invitation personnalisable : étude de cas",
-    tagline: 'Quelques questions, un style, et le site de la fête prend forme',
+    tagline: 'Un outil open source pour ceux qui codent, un SaaS pour tous les autres',
     description:
-      "Un produit pour créer soi-même le site de son anniversaire, de son mariage ou de sa soirée d'équipe. On choisit l'événement, le style et les rubriques, et l'invitation se compose en direct. Les invités répondent en ligne, l'organisateur suit tout au même endroit.",
+      "Organiser une fête, c'est courir après les réponses. J'ai d'abord publié un outil open source pour ceux qui codent, puis conçu Vivement, un SaaS pour tous les autres : on choisit l'événement et le style, l'invitation se compose en direct, et les invités répondent en ligne.",
     coverImage: '/projects/vivement/cover.webp',
     tags: ['Side project'],
     caseStudyUrl: 'https://vivement.vercel.app',
     featured: false,
     role: 'Product Designer · design & code',
-    company: 'Projet perso, open source',
+    company: 'Projet perso : open source et SaaS',
     period: 'Oct. à déc. 2026',
     status: 'Prototype interactif en ligne',
     decisions: [
@@ -33,14 +33,18 @@ export const vivement: LocalizedProject = {
       },
     ],
     intro:
-      "J'ai conçu et codé un site d'invitation pour un anniversaire, puis un autre pour un mariage. À chaque fois, je récupérais les infos, je réglais le site et je choisissais le style. Vivement confie ces étapes à la personne qui organise : elle répond à quelques questions, choisit une ambiance et voit son site se composer sous ses yeux.",
+      "Chaque fête pose le même problème : savoir qui vient, relancer, répartir ce que chacun ramène. J'y ai répondu en deux temps. D'abord RSVP Party, un outil open source pour ceux qui savent coder. Puis Vivement, un SaaS pour tous les autres : on répond à quelques questions, on choisit une ambiance et on voit son site se composer.",
     sections: [
       {
-        title: 'Le point de départ : un anniversaire',
+        title: 'Le besoin : inviter sans courir après les réponses',
         blocks: [
           {
             type: 'p',
-            text: "Inviter, c'est souvent un message dans un groupe WhatsApp et un 👍 en réponse. L'organisateur remonte le fil pour compter, relance, et garde en tête qui ramène quoi. Pour les 18 ans d'une proche, j'ai voulu que l'invitation soit le premier moment de la fête.",
+            text: "Un anniversaire, un mariage, une soirée d'équipe : le besoin revient à chaque fête. L'invitation part dans un groupe WhatsApp, les réponses se perdent entre deux 👍, et l'organisateur remonte le fil pour compter.",
+          },
+          {
+            type: 'p',
+            text: "J'ai testé une première réponse sur une vraie fête, les 18 ans d'une proche : un site où l'on répond, où l'on voit qui vient et qui ramène quoi. Avec une envie en plus, que l'invitation soit le premier moment de la fête.",
           },
           {
             type: 'quote',
@@ -83,11 +87,15 @@ export const vivement: LocalizedProject = {
         ],
       },
       {
-        title: 'Une vraie fête, puis un modèle',
+        title: "RSVP Party : l'outil open source",
         blocks: [
           {
             type: 'p',
-            text: "Concevoir pour de vrais invités oblige à trancher vite : j'ai retiré les effets qui déroutaient quand ils ne marchaient pas du premier coup. Le reste tient à des choix qu'on ne voit pas.",
+            text: "Ce site pouvait servir à d'autres. J'en ai fait un modèle open source, RSVP Party : un fichier règle la date, le lieu, les rubriques et les textes, un thème règle les couleurs, les polices, l'animation et le ton. Le code est gratuit, chacun peut le copier et mettre sa fête en ligne.",
+          },
+          {
+            type: 'p',
+            text: "La vraie fête a servi de test : j'ai retiré les effets qui déroutaient quand ils ne marchaient pas du premier coup. Le reste tient à des choix qu'on ne voit pas.",
           },
           {
             type: 'list',
@@ -97,10 +105,6 @@ export const vivement: LocalizedProject = {
               "Accessibilité : les animations s'arrêtent avec « réduire les animations », et la boule a une version simple pour les appareils sans 3D.",
               "Démo sans risque : chaque visiteur essaie tout sans voir ce que tapent les autres, et ses ajouts s'effacent au bout de deux jours.",
             ],
-          },
-          {
-            type: 'p',
-            text: "J'ai ensuite transformé ce site en modèle open source, RSVP Party. Un fichier règle la date, le lieu, les rubriques et les textes. Un thème règle les couleurs, les polices, l'animation et le ton. C'est un petit design system : le commun d'un côté, ce qui est propre à une fête de l'autre.",
           },
           {
             type: 'link',
@@ -115,15 +119,26 @@ export const vivement: LocalizedProject = {
         ],
       },
       {
-        title: 'Le problème : il fallait passer par moi',
+        title: 'Le frein : il fallait savoir coder',
         blocks: [
           {
             type: 'p',
-            text: "Ce modèle était personnalisable, à condition de savoir coder. Pour le mariage, j'ai envoyé un questionnaire au couple, puis j'ai reporté les réponses dans le fichier de réglages.",
+            text: "Régler un fichier, créer une base de données, mettre le site en ligne : RSVP Party s'adresse à ceux qui codent. Les autres s'arrêtent là. Pour un mariage, j'ai donc envoyé un questionnaire au couple, puis j'ai reporté les réponses dans le fichier de réglages.",
           },
           {
             type: 'callout',
-            text: "Ce questionnaire contenait déjà le produit. Si les réponses règlent directement le site, la personne qui organise n'a plus besoin de moi.",
+            text: "Ce questionnaire contenait déjà le SaaS. Si les réponses règlent directement le site, la personne qui organise n'a plus besoin de moi, ni de code.",
+          },
+          {
+            type: 'p',
+            text: "Le même besoin a maintenant deux réponses :",
+          },
+          {
+            type: 'list',
+            items: [
+              "RSVP Party, open source et gratuit : on installe, on règle et on héberge soi-même.",
+              "Vivement, le SaaS : rien à installer, cinq types d'événements, des styles et des rubriques au choix. Le modèle économique que j'ai imaginé : 49 € en une fois pour une fête, un abonnement à partir de 39 € par mois pour les agences.",
+            ],
           },
           {
             type: 'p',
@@ -244,10 +259,11 @@ export const vivement: LocalizedProject = {
           {
             type: 'list',
             items: [
-              "À essayer en ligne : la création en trois étapes, avec l'aperçu en direct et le lien de partage.",
+              "RSVP Party : le code est public, prêt à copier et à mettre en ligne.",
+              "Vivement, à essayer en ligne : la création en trois étapes, avec l'aperçu en direct et le lien de partage.",
               "À essayer aussi : une vraie invitation, celle d'une fête fictive, côté invité et côté organisateur.",
-              'Déjà codé pour les deux premiers sites : les réponses, les régimes, les chambres et « qui ramène quoi ».',
-              "À construire : la publication du site à la fin de la création, le paiement et l'espace agence.",
+              'Déjà codé pour les deux premières fêtes : les réponses, les régimes, les chambres et « qui ramène quoi ».',
+              "À construire pour lancer le SaaS : la publication du site à la fin de la création, le paiement et l'espace agence.",
               "À imaginer ensuite : un sondage de dates pour un EVJF, des pronostics pour une naissance, « trouve ta table » pour un mariage et des indices à débloquer avant le jour J.",
             ],
           },
@@ -272,15 +288,15 @@ export const vivement: LocalizedProject = {
     id: '11',
     slug: 'vivement',
     title: 'Vivement: create the site for your own event',
-    tagline: 'A few questions, a style, and the party site takes shape',
+    tagline: 'An open source tool for people who code, a SaaS for everyone else',
     description:
-      'A product to create the site for your own birthday, wedding or team party. Choose the event, the style and the sections, and the invitation builds itself live. Guests reply online, the host follows everything in one place.',
+      'Hosting a party means chasing replies. I first released an open source tool for people who code, then designed Vivement, a SaaS for everyone else: choose the event and the style, the invitation builds itself live, and guests reply online.',
     coverImage: '/projects/vivement/cover.webp',
     tags: ['Side project'],
     caseStudyUrl: 'https://vivement.vercel.app',
     featured: false,
     role: 'Product Designer · design & code',
-    company: 'Personal project, open source',
+    company: 'Personal project: open source and SaaS',
     period: 'Oct to Dec 2026',
     status: 'Interactive prototype live (in French)',
     decisions: [
@@ -298,14 +314,18 @@ export const vivement: LocalizedProject = {
       },
     ],
     intro:
-      'I designed and coded an invitation site for a birthday, then another for a wedding. Each time, I collected the details, set up the site and chose the style. Vivement (French for "can\'t wait") hands those steps to the host: they answer a few questions, pick a mood and watch their site come together.',
+      'Every party comes with the same problem: knowing who is coming, chasing replies, sharing out who brings what. I answered it in two stages. First RSVP Party, an open source tool for people who can code. Then Vivement (French for "can\'t wait"), a SaaS for everyone else: you answer a few questions, pick a mood and watch your site come together.',
     sections: [
       {
-        title: 'Where it started: a birthday',
+        title: 'The need: inviting people without chasing replies',
         blocks: [
           {
             type: 'p',
-            text: 'Inviting people often means a message in a WhatsApp group and a 👍 in reply. The host scrolls back to count, chases people, and remembers who brings what. For a relative\'s 18th birthday, I wanted the invitation to be the first moment of the party.',
+            text: 'A birthday, a wedding, a team party: the need comes back with every event. The invitation goes out in a WhatsApp group, replies get lost between two 👍, and the host scrolls back to count.',
+          },
+          {
+            type: 'p',
+            text: 'I tested a first answer on a real party, a relative\'s 18th birthday: a site where you reply, see who is coming and who brings what. With one more wish, that the invitation would be the first moment of the party.',
           },
           {
             type: 'quote',
@@ -348,11 +368,15 @@ export const vivement: LocalizedProject = {
         ],
       },
       {
-        title: 'A real party, then a template',
+        title: 'RSVP Party: the open source tool',
         blocks: [
           {
             type: 'p',
-            text: 'Designing for real guests forces quick calls: I removed the effects that confused people when they did not work the first time. The rest comes down to choices you do not see.',
+            text: 'This site could be useful to others. I turned it into an open source template, RSVP Party: one file sets the date, the venue, the sections and the copy, and a theme sets the colours, the fonts, the animation and the tone. The code is free, anyone can copy it and put their party online.',
+          },
+          {
+            type: 'p',
+            text: 'The real party was the test: I removed the effects that confused people when they did not work the first time. The rest comes down to choices you do not see.',
           },
           {
             type: 'list',
@@ -362,10 +386,6 @@ export const vivement: LocalizedProject = {
               'Accessibility: animations stop with "reduce motion", and the ball has a simple version for devices without 3D.',
               'A risk-free demo: every visitor can try everything without seeing what others type, and their additions are wiped after two days.',
             ],
-          },
-          {
-            type: 'p',
-            text: 'I then turned this site into an open source template, RSVP Party. One file sets the date, the venue, the sections and the copy. A theme sets the colours, the fonts, the animation and the tone. It is a small design system: what is shared on one side, what belongs to a party on the other.',
           },
           {
             type: 'link',
@@ -380,15 +400,26 @@ export const vivement: LocalizedProject = {
         ],
       },
       {
-        title: 'The problem: everything went through me',
+        title: 'The barrier: you had to know how to code',
         blocks: [
           {
             type: 'p',
-            text: 'This template could be customised, as long as you knew how to code. For the wedding, I sent the couple a questionnaire, then copied their answers into the settings file.',
+            text: 'Editing a file, creating a database, putting the site online: RSVP Party is for people who code. Everyone else stops there. So for a wedding, I sent the couple a questionnaire, then copied their answers into the settings file.',
           },
           {
             type: 'callout',
-            text: 'That questionnaire already contained the product. If the answers set up the site directly, the host no longer needs me.',
+            text: 'That questionnaire already contained the SaaS. If the answers set up the site directly, the host no longer needs me, or any code.',
+          },
+          {
+            type: 'p',
+            text: 'The same need now has two answers:',
+          },
+          {
+            type: 'list',
+            items: [
+              'RSVP Party, open source and free: you install it, set it up and host it yourself.',
+              'Vivement, the SaaS: nothing to install, five types of events, styles and sections to choose from. The business model I have in mind: a one-off €49 for a party, a subscription from €39 a month for agencies.',
+            ],
           },
           {
             type: 'p',
@@ -509,10 +540,11 @@ export const vivement: LocalizedProject = {
           {
             type: 'list',
             items: [
-              'Ready to try online: the three creation steps, with the live preview and the sharing link.',
+              'RSVP Party: the code is public, ready to copy and put online.',
+              'Vivement, ready to try online: the three creation steps, with the live preview and the sharing link.',
               'Also ready to try: a real invitation, for a fictional party, as a guest and as the host.',
-              'Already coded for the first two sites: replies, diets, rooms and "who brings what".',
-              'Left to build: publishing the site at the end of the creation flow, payment and the agency workspace.',
+              'Already coded for the first two parties: replies, diets, rooms and "who brings what".',
+              'Left to build before launching the SaaS: publishing the site at the end of the creation flow, payment and the agency workspace.',
               'Ideas for later: a date poll for a hen party, predictions for a birth, "find your table" for a wedding and clues to unlock before the day.',
             ],
           },
