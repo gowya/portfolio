@@ -63,7 +63,7 @@ export default function CaseStudy({ slug }: { slug: string }) {
       <div className="page-column mb-12">
         <Link
           href="/projects"
-          className="text-muted text-sm underline underline-offset-4 hover:text-text transition-colors"
+          className="link text-sm"
         >
           {t.caseStudy.back}
         </Link>
@@ -208,12 +208,12 @@ export default function CaseStudy({ slug }: { slug: string }) {
             {prev ? (
               <Link
                 href={`/projects/${prev.slug}`}
-                className="group flex flex-col gap-1 max-w-xs"
+                className="flex flex-col gap-1 max-w-xs"
               >
                 <span className="text-muted text-xs">
                   {t.caseStudy.previous}
                 </span>
-                <span className="text-text text-sm font-medium leading-snug group-hover:text-accent transition-colors">
+                <span className="link text-sm font-medium leading-relaxed">
                   {prev.title}
                 </span>
               </Link>
@@ -224,12 +224,12 @@ export default function CaseStudy({ slug }: { slug: string }) {
             {next && (
               <Link
                 href={`/projects/${next.slug}`}
-                className="group flex flex-col gap-1 max-w-xs text-right ml-auto"
+                className="flex flex-col gap-1 max-w-xs text-right ml-auto"
               >
                 <span className="text-muted text-xs">
                   {t.caseStudy.next}
                 </span>
-                <span className="text-text text-sm font-medium leading-snug group-hover:text-accent transition-colors">
+                <span className="link text-sm font-medium leading-relaxed">
                   {next.title}
                 </span>
               </Link>

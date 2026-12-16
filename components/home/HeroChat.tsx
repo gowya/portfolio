@@ -16,8 +16,7 @@ type Message =
 const REPLY_DELAY_MS = 600
 
 function AnswerLink({ label, href }: { label: string; href: string }) {
-  const className =
-    'mt-2 inline-block text-accent underline underline-offset-4 decoration-accent/40 hover:decoration-accent'
+  const className = 'link mt-2 inline-block'
   return href.startsWith('/') ? (
     <Link href={href} className={className}>{label}</Link>
   ) : (
@@ -71,7 +70,7 @@ export default function HeroChat() {
   }
 
   return (
-    <section aria-label={t.chat.title} className="rounded-3xl border border-border bg-bg-card shadow-glow p-5 sm:p-8">
+    <section aria-label={t.chat.title} className="rounded-2xl border border-border bg-bg-card shadow-glow p-5 sm:p-8">
       <div className="flex items-center gap-3 border-b border-border pb-4">
         <Image src="/margaux.png" alt="" width={40} height={40} className="rounded-full object-cover" />
         <div>
@@ -82,7 +81,7 @@ export default function HeroChat() {
           <button
             type="button"
             onClick={reset}
-            className="ml-auto rounded-full px-3 py-2 text-xs text-text/60 hover:text-text hover:bg-surface transition-colors"
+            className="link ml-auto py-2 text-sm"
           >
             {t.chat.reset}
           </button>
@@ -134,7 +133,7 @@ export default function HeroChat() {
             type="submit"
             aria-label={t.chat.send}
             disabled={!input.trim() || typing}
-            className="absolute right-2 top-1/2 -translate-y-1/2 grid place-items-center w-11 h-11 rounded-full bg-accent text-bg transition-opacity disabled:opacity-40"
+            className="absolute right-2 top-1/2 -translate-y-1/2 btn-primary btn-icon w-11 h-11 disabled:opacity-40"
           >
             <svg width="16" height="16" viewBox="0 0 14 14" fill="none" aria-hidden="true">
               <path d="M7 12V2M2 7l5-5 5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -149,7 +148,7 @@ export default function HeroChat() {
               type="button"
               disabled={typing}
               onClick={() => ask({ from: 'visitor', answerId: id }, id)}
-              className="rounded-full border border-border px-4 py-2 text-sm text-text/80 transition-colors hover:border-accent/50 hover:text-text"
+              className="btn-secondary btn-sm"
             >
               {byId(id)?.question}
             </button>

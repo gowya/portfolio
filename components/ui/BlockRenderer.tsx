@@ -110,7 +110,7 @@ export default function BlockRenderer({ block }: { block: Block }) {
     case 'link':
       return (
         <p className="my-6">
-          <a href={block.href} target="_blank" rel="noopener noreferrer" className="btn-ghost">
+          <a href={block.href} target="_blank" rel="noopener noreferrer" className="btn-secondary">
             {block.label}
           </a>
         </p>

@@ -67,14 +67,14 @@ export default function Hero() {
           <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="btn-primary">
             {t.bookCall}
           </a>
-          <Link href="/projects" className="btn-ghost">
+          <Link href="/projects" className="btn-secondary">
             {t.viewProjects}
           </Link>
           <a
             href={LINKEDIN_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-3 py-2 text-sm text-text/70 underline-offset-4 transition-colors hover:text-text hover:underline"
+            className="link py-2 text-sm sm:ml-2"
           >
             LinkedIn
           </a>

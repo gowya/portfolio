@@ -22,10 +22,10 @@ function ProjectCard({ project, isHero }: { project: Project; isHero: boolean })
   }, [])
 
   return (
-    <Link href={`/projects/${project.slug}`} className="group block h-full">
+    <Link href={`/projects/${project.slug}`} className="block h-full rounded-2xl">
       <div
         ref={cardRef}
-        className={`feat-card relative overflow-hidden h-full flex flex-col rounded-2xl border border-border bg-bg-card transition-colors will-change-transform group-hover:border-accent/40 ${
+        className={`feat-card relative overflow-hidden h-full flex flex-col card-link will-change-transform ${
           isHero ? 'p-8 sm:p-10' : 'p-8'
         }`}
       >
@@ -35,7 +35,7 @@ function ProjectCard({ project, isHero }: { project: Project; isHero: boolean })
             {project.tags.slice(0, 3).join(' · ')}
           </p>
 
-          <h3 className={`font-display font-bold text-text leading-tight mb-3 transition-colors group-hover:text-accent ${isHero ? 'text-xl sm:text-2xl' : 'text-lg sm:text-xl'}`}>
+          <h3 className={`font-display font-bold text-text leading-tight mb-3 ${isHero ? 'text-xl sm:text-2xl' : 'text-lg sm:text-xl'}`}>
             {project.title}
           </h3>
 
@@ -44,7 +44,7 @@ function ProjectCard({ project, isHero }: { project: Project; isHero: boolean })
           </p>
 
           <div className="mt-auto pt-5">
-            <span className="select-frame inline-block text-sm font-medium text-accent">
+            <span className="link text-sm font-medium">
               {t.viewCase}
             </span>
           </div>
@@ -105,7 +105,7 @@ export default function FeaturedProjects() {
           </div>
           <Link
             href="/projects"
-            className="hidden sm:inline text-sm text-muted underline-offset-4 hover:text-text hover:underline transition-colors"
+            className="link hidden sm:inline text-sm"
           >
             {t.featured.viewAllProjects}
           </Link>
@@ -124,7 +124,7 @@ export default function FeaturedProjects() {
 
         {/* Mobile CTA */}
         <div className="mt-8 sm:hidden text-center">
-          <Link href="/projects" className="btn-ghost">
+          <Link href="/projects" className="btn-secondary">
             {t.featured.viewAllProjects}
           </Link>
         </div>

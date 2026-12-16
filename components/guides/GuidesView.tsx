@@ -17,9 +17,9 @@ export default function GuidesView() {
           <li key={guide.slug}>
             <Link
               href={`/guides/${guide.slug}`}
-              className="group block h-full bg-bg-card border border-border rounded-2xl p-6 hover:border-accent/40 transition-colors"
+              className="card-link block h-full p-6"
             >
-              <h2 className="font-display font-bold text-xl text-text mb-3 group-hover:text-accent transition-colors">
+              <h2 className="font-display font-bold text-xl text-text mb-3">
                 {guide.title}
               </h2>
               <p className="text-muted text-sm leading-relaxed">{guide.description}</p>

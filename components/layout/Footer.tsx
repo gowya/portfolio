@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { useLang } from '@/lib/i18n'
 import { BOOKING_URL, LINKEDIN_URL } from '@/lib/links'
 
-const LINK_CLASS = 'text-muted text-sm hover:text-text transition-colors'
+const LINK_CLASS = 'link link-quiet text-sm'
 
 export default function Footer() {
   const { t } = useLang()

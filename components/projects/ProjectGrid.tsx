@@ -23,10 +23,10 @@ function ProjectCard({ project }: { project: Project }) {
   }, [])
 
   return (
-    <Link href={`/projects/${project.slug}`} className="group block project-item">
+    <Link href={`/projects/${project.slug}`} className="block rounded-2xl project-item">
       <article
         ref={articleRef}
-        className="relative border border-border bg-bg-card rounded-2xl overflow-hidden h-full transition-colors will-change-transform group-hover:border-accent/40"
+        className="card-link relative overflow-hidden h-full will-change-transform"
       >
         <div className="relative h-full flex flex-col items-start p-6 sm:p-7">
           <div className="flex flex-wrap gap-2 mb-4">
@@ -37,14 +37,14 @@ function ProjectCard({ project }: { project: Project }) {
             ))}
           </div>
 
-          <h2 className="font-display font-bold text-lg sm:text-xl text-text mb-3 leading-tight transition-colors group-hover:text-accent">
+          <h2 className="font-display font-bold text-lg sm:text-xl text-text mb-3 leading-tight">
             {project.title}
           </h2>
           <p className="text-muted text-sm leading-relaxed mb-5">
             {project.description}
           </p>
 
-          <span className="select-frame mt-auto text-sm font-medium text-accent">
+          <span className="link mt-auto text-sm font-medium">
             {t.viewCase}
           </span>
         </div>
@@ -91,9 +91,7 @@ export default function ProjectGrid({ projects }: { projects: Project[] }) {
         <button
           onClick={() => setActiveTag(null)}
           aria-pressed={activeTag === null}
-          className={`tag cursor-pointer transition-colors ${
-            activeTag === null ? 'border-accent/50 text-accent' : 'hover:border-text/30 hover:text-text'
-          }`}
+          className="btn-secondary btn-sm"
         >
           {t.projectGrid.all}
         </button>
@@ -102,9 +100,7 @@ export default function ProjectGrid({ projects }: { projects: Project[] }) {
             key={tag}
             onClick={() => setActiveTag(activeTag === tag ? null : tag)}
             aria-pressed={activeTag === tag}
-            className={`tag cursor-pointer transition-colors ${
-              activeTag === tag ? 'border-accent/50 text-accent' : 'hover:border-text/30 hover:text-text'
-            }`}
+            className="btn-secondary btn-sm"
           >
             {tag}
           </button>

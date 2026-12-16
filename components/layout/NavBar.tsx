@@ -60,9 +60,10 @@ const NAV_ITEMS = [
   { href: '/pricing', key: 'pricing' },
 ] as const
 
-// The current language is underlined: on glass, colour alone isn't readable enough
-const LANG_ON = 'text-text font-semibold underline decoration-accent decoration-2 underline-offset-4'
-const LANG_OFF = 'text-muted font-normal hover:text-text'
+// The current page and language are underlined (aria-current, aria-pressed): on glass,
+// colour alone isn't readable enough
+const MENU_LINK = 'link link-quiet font-medium'
+const ICON_BUTTON = 'btn-secondary btn-icon'
 
 function LangToggle() {
   const { lang, setLang } = useLang()
@@ -72,9 +73,7 @@ function LangToggle() {
         type="button"
         onClick={() => setLang('fr')}
         aria-pressed={lang === 'fr'}
-        className={`px-1 transition-colors ${
-          lang === 'fr' ? LANG_ON : LANG_OFF
-        }`}
+        className={`${MENU_LINK} px-1 py-1`}
       >
         FR
       </button>
@@ -83,9 +82,7 @@ function LangToggle() {
         type="button"
         onClick={() => setLang('en')}
         aria-pressed={lang === 'en'}
-        className={`px-1 transition-colors ${
-          lang === 'en' ? LANG_ON : LANG_OFF
-        }`}
+        className={`${MENU_LINK} px-1 py-1`}
       >
         EN
       </button>
@@ -177,7 +174,7 @@ export default function NavBar() {
         <nav className="page-column flex items-center justify-between">
           <Link
             href="/"
-            className="font-bold text-sm tracking-tight text-text decoration-accent decoration-2 underline-offset-4 hover:underline"
+            className="link link-quiet font-bold text-sm tracking-tight"
           >
             MF
           </Link>
@@ -189,11 +186,7 @@ export default function NavBar() {
                 <Link
                   href={href}
                   aria-current={isActive(href) ? 'page' : undefined}
-                  className={`px-4 py-2 text-sm rounded-full transition-colors ${
-                    isActive(href)
-                      ? 'font-medium text-text bg-surface'
-                      : 'text-muted hover:text-text hover:bg-surface/60'
-                  }`}
+                  className={`${MENU_LINK} px-4 py-2 text-sm`}
                 >
                   {t.nav[key]}
                 </Link>
@@ -207,14 +200,14 @@ export default function NavBar() {
               href="/design-system"
               aria-label={t.nav.designSystem}
               title={t.nav.designSystem}
-              className="p-2 rounded-full text-muted hover:text-accent hover:bg-surface transition-colors"
+              className={ICON_BUTTON}
             >
               <ColorSwatchIcon />
             </Link>
             <button
               onClick={toggleTheme}
               aria-label={theme === 'dark' ? t.nav.toLight : t.nav.toDark}
-              className="p-2 rounded-full text-muted hover:text-text hover:bg-surface transition-colors"
+              className={ICON_BUTTON}
             >
               {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
             </button>
@@ -223,7 +216,7 @@ export default function NavBar() {
               href={BOOKING_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-primary px-4 py-2 ml-2"
+              className="btn-primary btn-sm ml-2"
             >
               {t.bookCall}
             </a>
@@ -236,21 +229,21 @@ export default function NavBar() {
               href="/design-system"
               aria-label={t.nav.designSystem}
               title={t.nav.designSystem}
-              className="p-2 rounded-full text-muted hover:text-accent hover:bg-surface transition-colors"
+              className={ICON_BUTTON}
             >
               <ColorSwatchIcon />
             </Link>
             <button
               onClick={toggleTheme}
               aria-label={theme === 'dark' ? t.nav.toLight : t.nav.toDark}
-              className="p-2 rounded-full text-muted hover:text-text hover:bg-surface transition-colors"
+              className={ICON_BUTTON}
             >
               {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
             </button>
             <button
               onClick={() => setMenuOpen(true)}
               aria-label={t.nav.openMenu}
-              className="p-2 rounded-full text-text hover:text-accent hover:bg-surface transition-colors"
+              className={ICON_BUTTON}
             >
               <BurgerIcon />
             </button>
@@ -272,7 +265,7 @@ export default function NavBar() {
           <Link
             href="/"
             onClick={closeMenu}
-            className="font-bold text-sm tracking-tight text-text"
+            className="link link-quiet font-bold text-sm tracking-tight"
           >
             MF
           </Link>
@@ -282,21 +275,21 @@ export default function NavBar() {
               href="/design-system"
               onClick={closeMenu}
               aria-label={t.nav.designSystem}
-              className="p-2 rounded-full text-muted hover:text-accent transition-colors"
+              className={ICON_BUTTON}
             >
               <ColorSwatchIcon />
             </Link>
             <button
               onClick={toggleTheme}
               aria-label={theme === 'dark' ? t.nav.toLight : t.nav.toDark}
-              className="p-2 rounded-full text-muted hover:text-text transition-colors"
+              className={ICON_BUTTON}
             >
               {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
             </button>
             <button
               onClick={closeMenu}
               aria-label={t.nav.closeMenu}
-              className="p-2 rounded-full text-muted hover:text-text transition-colors"
+              className={ICON_BUTTON}
             >
               <CloseIcon />
             </button>
@@ -314,9 +307,7 @@ export default function NavBar() {
               href={href}
               onClick={closeMenu}
               aria-current={isActive(href) ? 'page' : undefined}
-              className={`text-3xl font-medium transition-colors ${
-                isActive(href) ? 'text-accent' : 'text-text hover:text-accent'
-              }`}
+              className={`${MENU_LINK} text-3xl`}
             >
               {t.nav[key]}
             </Link>
