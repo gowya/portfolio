@@ -8,30 +8,34 @@ const path = require('node:path')
 
 const BASE_URL = process.argv[2] ?? 'http://localhost:3000'
 
-const STATIC_PAGES = ['/', '/projects', '/about', '/pricing', '/design-system']
+const STATIC_PAGES = ['/', '/projects', '/about', '/pricing', '/design-system', '/guides']
 
-// Project pages are read from lib/projects/ (one file per case study) so the list
-// can never drift from the content. The first slug of each file is the FR one;
+// Project and guide pages are read from lib/projects/ and lib/guides/ (one file per page)
+// so the list can never drift from the content. The first slug of each file is the FR one;
 // EN reuses the same slug.
-function readProjectSlugs() {
-  const dir = path.join(__dirname, '..', 'lib', 'projects')
+function readSlugs(folder) {
+  const dir = path.join(__dirname, '..', 'lib', folder)
   const files = fs.readdirSync(dir).filter((f) => f.endsWith('.ts') && f !== 'index.ts')
   const slugs = files.map((f) => {
     const match = fs.readFileSync(path.join(dir, f), 'utf8').match(/slug:\s*'([^']+)'/)
     if (!match) {
-      console.error(`✗ No slug found in lib/projects/${f}`)
+      console.error(`✗ No slug found in lib/${folder}/${f}`)
       process.exit(1)
     }
     return match[1]
   })
   if (slugs.length === 0) {
-    console.error('✗ No case study found in lib/projects/')
+    console.error(`✗ No page found in lib/${folder}/`)
     process.exit(1)
   }
   return slugs
 }
 
-const PAGES = [...STATIC_PAGES, ...readProjectSlugs().map((slug) => `/projects/${slug}`)]
+const PAGES = [
+  ...STATIC_PAGES,
+  ...readSlugs('projects').map((slug) => `/projects/${slug}`),
+  ...readSlugs('guides').map((slug) => `/guides/${slug}`),
+]
 
 const TIMEOUT_MS = 10_000
 

@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 
 const HOVERABLE = 'a, button, [role="button"]'
+const SELECTABLE = '.btn-primary, .btn-ghost'
 
 // GSAP needs a resolved colour: read the accent token at call time so it follows the theme
 const accent = () => `rgb(${getComputedStyle(document.documentElement).getPropertyValue('--color-accent').trim()})`
@@ -34,10 +35,17 @@ export default function Cursor() {
     let prevX = 0
     let prevY = 0
     let prevSpeed = 0
+    let visible = false
     const hovering = { current: false }
 
     const onMove = (e: MouseEvent) => {
       const { clientX: x, clientY: y } = e
+      if (!visible) {
+        // First move: appear under the pointer instead of sliding in from the corner
+        visible = true
+        gsap.set(el, { x, y, autoAlpha: 1 })
+        prevX = x; prevY = y
+      }
       setX(x)
       setY(y)
 
@@ -70,7 +78,10 @@ export default function Cursor() {
     }
 
     const onOver = (e: MouseEvent) => {
-      if (!(e.target as Element).closest(HOVERABLE)) return
+      const target = (e.target as Element).closest<HTMLElement>(HOVERABLE)
+      if (!target) return
+      // Figma-style size badge, drawn in CSS by .select-frame
+      if (target.matches(SELECTABLE)) target.dataset.size = `${target.offsetWidth} × ${target.offsetHeight}`
       hovering.current = true
       gsap.to(el, {
         width: 40, height: 40,
@@ -114,7 +125,7 @@ export default function Cursor() {
     <div
       ref={elRef}
       className="fixed top-0 left-0 pointer-events-none z-[9999] hidden md:block bg-accent"
-      style={{ width: 10, height: 10, borderRadius: '50%' }}
+      style={{ width: 10, height: 10, borderRadius: '50%', visibility: 'hidden' }}
     />
   )
 }

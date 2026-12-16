@@ -1,5 +1,6 @@
 'use client'
 
+import PageHeader from '@/components/layout/PageHeader'
 import ProjectGrid from '@/components/projects/ProjectGrid'
 import { useLang, getAllProjects } from '@/lib/i18n'
 
@@ -9,27 +10,7 @@ export default function ProjectsView() {
 
   return (
     <div className="min-h-screen pb-20">
-      <header
-        className="relative page-header-bg pt-40 pb-20 px-6"
-      >
-        <div className="max-w-6xl mx-auto">
-          <p className="section-label mb-4">{t.projectsPage.label}</p>
-          <h1 className="text-text mb-4 tracking-tight" style={{ fontFamily: 'var(--font-italiana), Georgia, serif', fontSize: 'clamp(4rem, 8vw, 7rem)' }}>
-            {t.projectsPage.title}
-          </h1>
-          <p className="text-muted text-lg max-w-xl leading-relaxed">
-            {t.projectsPage.subtitle}
-          </p>
-        </div>
-        {/* Fade the reed background into the page at the hero's bottom edge */}
-        <div
-          className="absolute bottom-0 left-0 right-0 pointer-events-none"
-          style={{
-            height: '80px',
-            background: 'linear-gradient(to bottom, transparent, var(--bg))',
-          }}
-        />
-      </header>
+      <PageHeader title={t.projectsPage.title} subtitle={t.projectsPage.subtitle} />
 
       <div className="px-6 pt-8">
         <div className="max-w-6xl mx-auto">

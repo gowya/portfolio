@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import Timeline from '@/components/about/Timeline'
 import { useLang, getAbout } from '@/lib/i18n'
-import { BOOKING_URL } from '@/lib/links'
+import { BOOKING_URL, LINKEDIN_URL } from '@/lib/links'
 
 export default function AboutView() {
   const { t, lang } = useLang()
@@ -23,14 +23,13 @@ export default function AboutView() {
                 src="/margaux.png"
                 alt="Margaux Francillard"
                 fill
-                sizes="96px"
+                sizes="160px"
                 className="object-cover"
                 priority
               />
             </div>
 
-            <p className="section-label mb-4">{t.about.label}</p>
-            <h1 className="text-text mb-6 leading-tight tracking-tight" style={{ fontFamily: 'var(--font-italiana), Georgia, serif', fontSize: 'clamp(3.5rem, 7vw, 6rem)' }}>
+            <h1 className="page-title mb-6">
               Margaux
               <br />
               Francillard
@@ -44,18 +43,15 @@ export default function AboutView() {
                 rel="noopener noreferrer"
                 className="btn-primary w-fit"
               >
-                {t.about.talk}
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                  <path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
+                {t.bookCall}
               </a>
               <a
-                href="https://www.linkedin.com/in/margaux-francillard/"
+                href={LINKEDIN_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-ghost w-fit"
               >
-                {t.about.linkedin}
+                LinkedIn
               </a>
             </div>
 
@@ -73,9 +69,9 @@ export default function AboutView() {
           </aside>
 
           {/* Right • timeline */}
-          <main>
+          <div>
             <Timeline experiences={experiences} formations={formations} />
-          </main>
+          </div>
         </div>
       </div>
     </div>

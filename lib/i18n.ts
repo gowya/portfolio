@@ -10,6 +10,8 @@ import {
   type ReactNode,
 } from 'react'
 import type { Lang } from './types'
+import { PRICING_EN, PRICING_FR } from './pricing-data'
+import { typeset } from './typography'
 
 export type { Lang }
 
@@ -25,82 +27,86 @@ export {
 // ─── Strings ──────────────────────────────────────────────────────────────────
 
 const UI_FR = {
+  // One label per action, everywhere on the site
+  bookCall: 'Réserver un appel',
+  bookingTitle: 'Vous avez un SaaS à créer ou à améliorer ?',
+  viewPricing: 'Voir les tarifs',
+  goFurther: 'Pour aller plus loin',
+  viewProjects: 'Voir mes projets',
+  viewCase: 'Voir l’étude de cas',
+  notFound: {
+    title: 'Cette page n’existe pas',
+    text: 'Le lien est peut-être ancien. Mes projets, eux, sont toujours là.',
+  },
   nav: {
     home: 'Accueil',
     work: 'Mes projets',
     about: 'Qui je suis',
     pricing: 'Tarifs',
-    talk: 'On en parle ?',
     designSystem: 'Design System',
     openMenu: 'Ouvrir le menu',
     closeMenu: 'Fermer le menu',
     navMenu: 'Menu de navigation',
     toLight: 'Passer en mode clair',
     toDark: 'Passer en mode sombre',
-    switchToFr: 'Passer le site en français',
-    switchToEn: 'Switch the site to English',
   },
   hero: {
-    badge: 'Montpellier & Remote',
-    headlineLine1: 'Product & System',
-    headlineRole: 'Designer',
-    headlineTag: '• SaaS B2B',
-    aria: 'Product & System Designer SaaS B2B',
-    sub: 'Je repère où vos utilisateurs décrochent, repense le parcours et mesure qu’il convertit mieux. Livré directement dans votre code. Ex‑Lead Design System chez Waalaxy.',
-    ctaTalk: 'Réserver un appel',
-    ctaProjects: 'Voir mes projets',
-    stepsLabel: 'Comment je livre',
-    stepsIntro: 'Pas de maquette à recoder : chaque parcours arrive dans votre code, relu par votre équipe.',
-    entry: 'Pour commencer : le Diagnostic, 1\u00a0semaine, 890\u00a0€ déduits du 1er mois',
-    entryCta: 'Voir les offres',
+    before: 'Bonjour, je suis',
+    name: 'Margaux',
+    main: 'Je vous aide à créer votre SaaS, ou à améliorer celui que vous avez.',
+    secondary: 'Senior Product Designer, je rejoins votre équipe et vos devs.',
+  },
+  chat: {
+    title: 'Une question pour Margaux ?',
+    note: 'Réponses préparées à l’avance',
+    greeting: 'Bonjour ! Vous avez une idée de SaaS, ou un produit déjà en ligne ? Choisissez une question ou écrivez la vôtre.',
+    inputLabel: 'Votre question',
+    placeholder: 'Écrivez votre question',
+    send: 'Envoyer la question',
+    typing: 'Un instant…',
+    reset: 'Recommencer',
+    fallback: 'Je n’ai pas de réponse toute prête à cette question. Le plus simple est d’en parler de vive voix.',
   },
   featured: {
-    label: 'Travaux sélectionnés',
-    title: 'Projets récents',
-    viewAll: 'Voir tout',
-    viewCase: 'Voir le case study →',
-    viewAllProjects: 'Voir tous les projets',
+    title: 'Une sélection de projets',
+    viewAllProjects: 'Voir tous mes projets',
   },
   aboutCta: {
-    label: 'À propos',
     title: 'La designer derrière les projets',
-    subtitle: 'Product Designer · Ex-Lead Design System chez Waalaxy',
+    subtitle: 'Senior Product Designer · Ex-Lead Design System chez Waalaxy',
     cta: 'Voir mon parcours',
-    skills: ['Figma', 'Design System', 'React/Next.js'],
-    photoAlt: 'Portrait',
+    skills: ['Product Design', 'Design System', 'Figma'],
   },
-  footer: {
-    talk: 'On en parle ?',
-    work: 'Projets',
+  guides: {
+    label: 'Guides',
+    title: 'Créer ou améliorer votre SaaS',
+    subtitle: 'Des méthodes tirées de vrais projets, avec leurs écrans et leurs chiffres.',
+    back: 'Tous les guides',
   },
   projectsPage: {
-    label: 'Portfolio',
-    title: 'Projets',
+    title: 'Mes projets',
     subtitle:
-      "Des projets qui partent de l'utilisateur, qui finissent par faire bouger les bons chiffres.",
+      'Des SaaS créés ou améliorés, en partant toujours du problème des utilisateurs.',
   },
   projectGrid: {
     all: 'Tous',
-    viewCase: 'Voir le case study',
     empty: 'Aucun projet pour ce filtre.',
-    tags: ['Conversion', 'Design System', 'IA', 'Discovery', 'Freelance'],
+    tags: ['Conversion', 'Design System', 'IA', 'Discovery', 'UX writing', 'Freelance', 'Side project'],
   },
   caseStudy: {
-    back: 'Projets',
+    back: 'Tous les projets',
     liveDemo: 'Voir la démo en ligne',
     role: 'Rôle',
     company: 'Entreprise',
     period: 'Période',
     team: 'Équipe',
+    decisions: 'Mes choix de design',
     learnings: "Ce que j'ai retenu",
-    previous: 'Précédent',
-    next: 'Suivant',
+    previous: 'Projet précédent',
+    next: 'Projet suivant',
   },
   about: {
-    label: 'À propos',
     skillsLabel: 'Compétences',
-    talk: 'On en parle ?',
-    linkedin: 'LinkedIn ↗',
     skills: [
       'Product Design',
       'Design System',
@@ -117,116 +123,7 @@ const UI_FR = {
       'Anglais B2/C1',
     ],
   },
-  pricing: {
-    label: 'Tarifs',
-    title: 'Votre produit a des clients. Il lui manque une designer.',
-    subtitle: 'Je repense vos parcours clés et je les livre directement dans votre code.',
-    steps: [
-      { icon: 'ticket', title: 'Je conçois et prototype', detail: 'à partir d’un ticket Linear, Jira ou ClickUp' },
-      { icon: 'pullRequest', title: 'J’ouvre une pull request', detail: 'directement sur votre GitHub' },
-      { icon: 'review', title: 'Votre dev relit chaque PR', detail: 'et valide avant la mise en ligne' },
-    ],
-    diagnostic: {
-      name: 'Diagnostic',
-      tagline: 'pour savoir par où commencer',
-      description:
-        "En 1 semaine : votre écran le plus critique repensé et prototypé en code, à partir de l'audit de votre parcours principal et de vos priorités classées.",
-      price: '890 €',
-      note: 'déduit du 1er mois',
-    },
-    from: 'dès',
-    perMonth: '/mois',
-    plans: [
-      {
-        name: 'Designer embarquée',
-        badge: 'Recommandée',
-        featured: true,
-        price: '3 590 €',
-        meta: '2 à 3 jours par semaine',
-        listLabel: 'En 2 mois :',
-        deliverables: [
-          'vos parcours clés repensés, un par un',
-          'prototypés puis livrés dans votre code',
-          'les bases de votre design system',
-        ],
-      },
-      {
-        name: 'Partenaire',
-        badge: 'un seul client à la fois',
-        featured: false,
-        price: '5 390 €',
-        meta: '3 à 4 jours par semaine',
-        listLabel: 'Tout Designer embarquée, plus :',
-        deliverables: [
-          'vos données analysées pour prioriser',
-          'un plan de tracking prêt pour votre dev',
-          "des cycles d'itération courts",
-          'des règles de design et workflows IA pour avancer sans moi',
-        ],
-      },
-    ],
-    billing: 'Facturé en début de mois. Engagement 2 mois, puis mois par mois avec un mois de préavis.',
-    vat: 'TVA non applicable, art. 293 B du CGI',
-    optionsLabel: 'Options',
-    options: [
-      { icon: 'sparkles', name: 'Règles de design pour vos outils IA', price: '900 €', includedIn: 'inclus dans Partenaire' },
-      { icon: 'layout', name: 'Landing page designée et codée', price: 'dès 890 €', includedIn: '' },
-      { icon: 'chart', name: 'Plan de tracking', price: '450 €', includedIn: 'inclus dans Partenaire' },
-      { icon: 'route', name: 'Parcours supplémentaire audité', price: '225 €', includedIn: '' },
-    ],
-    faqLabel: 'Questions fréquentes',
-    faq: [
-      {
-        question: 'En quoi c’est différent d’un designer freelance ?',
-        answer: 'La plupart des designers livrent des maquettes que votre équipe doit ensuite recoder. Moi, je livre directement dans votre code, sous forme de pull request.',
-      },
-      {
-        question: 'Une designer dans notre code, ce n’est pas risqué ?',
-        answer: 'Chaque modification passe par une pull request que votre dev relit sur GitHub. Rien n’est mis en ligne sans sa validation.',
-      },
-      {
-        question: 'Vous travaillez sur quelle stack ?',
-        answer: 'Sur votre front web, quel que soit le framework : React, Next.js, Vue ou autre. Je m’adapte à votre code existant.',
-      },
-      {
-        question: 'Vous livrez aussi des maquettes Figma ?',
-        answer: 'Si vous en avez besoin. J’utilise Figma pour explorer, mais le livrable final, c’est le code.',
-      },
-      {
-        question: 'Et si notre dev n’a pas le temps de relire ?',
-        answer: 'Je m’adapte. Je peux par exemple vous livrer des prototypes codés, prêts à être intégrés quand votre équipe sera disponible.',
-      },
-      {
-        question: 'Et la confidentialité de notre code ?',
-        answer: 'Je signe un NDA si vous le souhaitez, et je n’ai accès qu’au repo et aux outils nécessaires à la mission.',
-      },
-      {
-        question: 'Dans quels outils vous travaillez ?',
-        answer: 'Les vôtres : Linear, Jira ou ClickUp pour les tickets, GitHub pour le code. Et de mon côté, Claude Code pour concevoir et coder plus vite.',
-      },
-      {
-        question: 'Comment on se parle au quotidien ?',
-        answer: 'Sur Slack ou en Meet, les jours où je suis avec vous.',
-      },
-      {
-        question: 'Vous partez de zéro ou d’un produit existant ?',
-        answer: 'Les deux. Sur un produit déjà en ligne, je commence par le Diagnostic : j’audite votre parcours principal et je classe ce qui freine le plus. On garde ce qui marche et on change ce qui bloque. Sur un nouveau produit, je pose d’abord les bases du design system, puis je conçois les écrans.',
-      },
-      {
-        question: 'Comment vous mesurez le succès ?',
-        answer: 'Avant de concevoir, on fixe ensemble le chiffre que le parcours doit faire bouger : conversion, activation ou demandes au support. Après la mise en ligne, on regarde s’il a bougé. Mes études de cas détaillent les chiffres avant et après.',
-      },
-      {
-        question: 'Pourquoi commencer par le Diagnostic ?',
-        answer: "Pour savoir par où commencer avant de s'engager au mois. Les 890 € sont déduits du premier mois.",
-      },
-      {
-        question: 'Et après les 2 mois ?',
-        answer: 'Au bout de 2 mois, vos parcours clés sont repensés et livrés dans votre code, et votre design system a ses bases. Ensuite, on continue au mois, sans nouvel engagement. Pour arrêter, prévenez-moi un mois à l’avance : ce dernier mois reste travaillé et facturé normalement, puis la mission s’arrête.',
-      },
-    ],
-    cta: 'Réserver un appel',
-  },
+  pricing: PRICING_FR,
   timeline: {
     experience: 'Expériences',
     education: 'Formations',
@@ -236,82 +133,85 @@ const UI_FR = {
 type UIStrings = typeof UI_FR
 
 const UI_EN: UIStrings = {
+  bookCall: 'Book a call',
+  bookingTitle: 'Do you have a SaaS to build or improve?',
+  viewPricing: 'See pricing',
+  goFurther: 'Go further',
+  viewProjects: 'View my work',
+  viewCase: 'View case study',
+  notFound: {
+    title: 'This page does not exist',
+    text: 'The link may be an old one. My work is still here.',
+  },
   nav: {
     home: 'Home',
     work: 'Work',
     about: 'About',
     pricing: 'Pricing',
-    talk: "Let's talk?",
     designSystem: 'Design System',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
     navMenu: 'Navigation menu',
     toLight: 'Switch to light mode',
     toDark: 'Switch to dark mode',
-    switchToFr: 'Passer le site en français',
-    switchToEn: 'Switch the site to English',
   },
   hero: {
-    badge: 'Montpellier & Remote',
-    headlineLine1: 'Product & System',
-    headlineRole: 'Designer',
-    headlineTag: '• B2B SaaS',
-    aria: 'Product & System Designer for B2B SaaS',
-    sub: 'I find where your users drop off, redesign the journey and measure that it converts better. Shipped straight into your code. Former Lead Design System at Waalaxy.',
-    ctaTalk: 'Book a call',
-    ctaProjects: 'View my work',
-    stepsLabel: 'How I deliver',
-    stepsIntro: 'No mockup to rebuild: every journey lands in your code, reviewed by your team.',
-    entry: 'To start: the Diagnostic, 1\u00a0week, €890 deducted from your 1st month',
-    entryCta: 'See pricing',
+    before: 'Hi, I’m',
+    name: 'Margaux',
+    main: 'I help you build your SaaS, or improve the one you have.',
+    secondary: 'Senior Product Designer, I join your team and your devs.',
+  },
+  chat: {
+    title: 'A question for Margaux?',
+    note: 'Answers written in advance',
+    greeting: 'Hi! Do you have a SaaS idea, or a product already live? Pick a question or type your own.',
+    inputLabel: 'Your question',
+    placeholder: 'Type your question',
+    send: 'Send the question',
+    typing: 'One moment…',
+    reset: 'Start over',
+    fallback: 'I don’t have a ready answer to that one. The easiest way is to talk about it.',
   },
   featured: {
-    label: 'Selected work',
-    title: 'Recent projects',
-    viewAll: 'View all',
-    viewCase: 'View case study →',
-    viewAllProjects: 'View all projects',
+    title: 'Selected work',
+    viewAllProjects: 'View all my work',
   },
   aboutCta: {
-    label: 'About',
     title: 'The designer behind the work',
-    subtitle: 'Product Designer · Former Lead Design System at Waalaxy',
+    subtitle: 'Senior Product Designer · Former Design System Lead at Waalaxy',
     cta: 'More about me',
-    skills: ['Figma', 'Design System', 'React/Next.js'],
-    photoAlt: 'Portrait',
+    skills: ['Product Design', 'Design System', 'Figma'],
   },
-  footer: {
-    talk: "Let's talk?",
-    work: 'Work',
+  guides: {
+    label: 'Guides',
+    title: 'Build or improve your SaaS',
+    subtitle: 'Methods drawn from real projects, with their screens and figures.',
+    back: 'All guides',
   },
   projectsPage: {
-    label: 'Portfolio',
     title: 'Work',
     subtitle:
-      'Work that starts with the user and ends up moving the numbers that matter.',
+      'SaaS products built or improved, always starting from the users’ problem.',
   },
   projectGrid: {
     all: 'All',
-    viewCase: 'View case study',
     empty: 'No projects match this filter.',
-    tags: ['Conversion', 'Design System', 'AI', 'Discovery', 'Freelance'],
+    tags: ['Conversion', 'Design System', 'AI', 'Discovery', 'UX writing', 'Freelance', 'Side project'],
   },
   caseStudy: {
-    back: 'Work',
+    back: 'All work',
     liveDemo: 'See the live demo',
     role: 'Role',
     company: 'Company',
     period: 'Period',
     team: 'Team',
+    decisions: 'My design choices',
     learnings: 'What I took away',
-    previous: 'Previous',
-    next: 'Next',
+    previous: 'Previous project',
+    next: 'Next project',
   },
   about: {
-    label: 'About',
     skillsLabel: 'Skills',
-    talk: "Let's talk?",
-    linkedin: 'LinkedIn ↗',
     skills: [
       'Product Design',
       'Design System',
@@ -328,123 +228,14 @@ const UI_EN: UIStrings = {
       'English B2/C1',
     ],
   },
-  pricing: {
-    label: 'Pricing',
-    title: "Your product has customers. It's missing a designer.",
-    subtitle: 'I redesign your key user journeys and ship them straight into your code.',
-    steps: [
-      { icon: 'ticket', title: 'I design and prototype', detail: 'from a Linear, Jira or ClickUp ticket' },
-      { icon: 'pullRequest', title: 'I open a pull request', detail: 'straight on your GitHub' },
-      { icon: 'review', title: 'Your dev reviews every PR', detail: 'and approves it before it goes live' },
-    ],
-    diagnostic: {
-      name: 'Diagnostic',
-      tagline: 'to know where to start',
-      description:
-        'In 1 week: your most critical screen redesigned and prototyped in code, based on an audit of your main user journey and your priorities ranked.',
-      price: '€890',
-      note: 'deducted from your 1st month',
-    },
-    from: 'from',
-    perMonth: '/month',
-    plans: [
-      {
-        name: 'Embedded designer',
-        badge: 'Recommended',
-        featured: true,
-        price: '€3,590',
-        meta: '2 to 3 days a week',
-        listLabel: 'In 2 months:',
-        deliverables: [
-          'your key user journeys redesigned, one by one',
-          'prototyped, then shipped into your code',
-          'the foundations of your design system',
-        ],
-      },
-      {
-        name: 'Partner',
-        badge: 'one client at a time',
-        featured: false,
-        price: '€5,390',
-        meta: '3 to 4 days a week',
-        listLabel: 'Everything in Embedded designer, plus:',
-        deliverables: [
-          'your data analysed to set priorities',
-          'a measurement plan ready for your dev',
-          'short iteration cycles',
-          'design rules and AI workflows to keep moving without me',
-        ],
-      },
-    ],
-    billing: "Billed at the start of each month. 2-month commitment, then month to month with one month's notice.",
-    vat: 'VAT not applicable, art. 293 B of the French Tax Code',
-    optionsLabel: 'Add-ons',
-    options: [
-      { icon: 'sparkles', name: 'Design rules for your AI tools', price: '€900', includedIn: 'included in Partner' },
-      { icon: 'layout', name: 'Landing page, designed and coded', price: 'from €890', includedIn: '' },
-      { icon: 'chart', name: 'Measurement plan', price: '€450', includedIn: 'included in Partner' },
-      { icon: 'route', name: 'Extra user journey audit', price: '€225', includedIn: '' },
-    ],
-    faqLabel: 'FAQ',
-    faq: [
-      {
-        question: 'How is this different from a freelance designer?',
-        answer: 'Most designers hand over mockups your team then has to rebuild in code. I ship straight into your code, as a pull request.',
-      },
-      {
-        question: 'Isn’t it risky to have a designer in our code?',
-        answer: 'Every change goes through a pull request your dev reviews on GitHub. Nothing goes live without their approval.',
-      },
-      {
-        question: 'Which stack do you work on?',
-        answer: 'Your web front end, whatever the framework: React, Next.js, Vue or something else. I adapt to your existing code.',
-      },
-      {
-        question: 'Do you also deliver Figma mockups?',
-        answer: 'If you need them. I use Figma to explore, but the final deliverable is the code.',
-      },
-      {
-        question: 'What if our dev has no time to review?',
-        answer: 'I adapt. For example, I can deliver coded prototypes, ready to integrate when your team is available.',
-      },
-      {
-        question: 'What about the confidentiality of our code?',
-        answer: 'I sign an NDA if you want one, and I only access the repo and the tools the work needs.',
-      },
-      {
-        question: 'Which tools do you work in?',
-        answer: 'Yours: Linear, Jira or ClickUp for tickets, GitHub for code. And on my side, Claude Code to design and build faster.',
-      },
-      {
-        question: 'How do we stay in touch day to day?',
-        answer: 'On Slack or Meet, on the days I work with you.',
-      },
-      {
-        question: 'Do you start from scratch or from an existing product?',
-        answer: 'Both. On a live product, I start with the Diagnostic: I audit your main user journey and rank what slows people down the most. We keep what works and change what blocks. On a new product, I first lay the foundations of the design system, then design the screens.',
-      },
-      {
-        question: 'How do you measure success?',
-        answer: 'Before designing, we agree on the number the journey should move: conversion, activation or support requests. After launch, we check whether it moved. My case studies show the numbers before and after.',
-      },
-      {
-        question: 'Why start with the Diagnostic?',
-        answer: 'To know where to start before committing monthly. The €890 is deducted from your first month.',
-      },
-      {
-        question: 'What happens after 2 months?',
-        answer: 'After 2 months, your key user journeys are redesigned and shipped in your code, and your design system has its foundations. Then we keep going month to month, with no new commitment. To stop, give me one month’s notice: that last month is worked and billed as usual, then the engagement ends.',
-      },
-    ],
-    cta: 'Book a call',
-  },
+  pricing: PRICING_EN,
   timeline: {
     experience: 'Experience',
     education: 'Education',
   },
 }
 
-const UI: Record<Lang, UIStrings> = { fr: UI_FR, en: UI_EN }
+const UI: Record<Lang, UIStrings> = { fr: typeset(UI_FR, 'fr'), en: typeset(UI_EN, 'en') }
 
 // ─── Detection + persistence ────────────────────────────────────────────────
 

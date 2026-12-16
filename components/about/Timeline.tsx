@@ -3,8 +3,10 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import CaseStudyLinks from '@/components/projects/CaseStudyLinks'
 import type { Experience, Formation } from '@/lib/types'
 import { useLang } from '@/lib/i18n'
+import { prefersReducedMotion } from '@/lib/motion'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -13,17 +15,19 @@ function TimelineItem({
   title,
   subtitle,
   description,
+  caseStudies,
 }: {
   period: string
   title: string
   subtitle: string
   description?: string
+  caseStudies?: string[]
 }) {
   return (
     <div className="timeline-item group flex gap-3 sm:gap-10">
       {/* Left: period */}
       <div className="w-20 sm:w-36 shrink-0 pt-0.5">
-        <span className="text-[11px] sm:text-xs font-medium text-muted leading-[1.3] sm:leading-normal">{period}</span>
+        <span className="text-xs font-medium text-muted">{period}</span>
       </div>
 
       {/* Center: line */}
@@ -34,11 +38,12 @@ function TimelineItem({
 
       {/* Right: content */}
       <div className="flex-1 pb-10">
-        <h3 className="font-display font-semibold text-text text-[14px] sm:text-base mb-0.5">{title}</h3>
-        <p className="text-accent text-[14px] sm:text-sm mb-2">{subtitle}</p>
+        <h3 className="font-display font-semibold text-text text-sm sm:text-base mb-0.5">{title}</h3>
+        <p className="text-accent text-sm mb-2">{subtitle}</p>
         {description && (
-          <p className="text-muted text-[13px] sm:text-sm leading-relaxed max-w-lg">{description}</p>
+          <p className="text-muted text-sm leading-relaxed max-w-lg">{description}</p>
         )}
+        {caseStudies && <CaseStudyLinks slugs={caseStudies} />}
       </div>
     </div>
   )
@@ -55,6 +60,7 @@ export default function Timeline({
   const { t } = useLang()
 
   useEffect(() => {
+    if (prefersReducedMotion()) return
     const ctx = gsap.context(() => {
       gsap.from('.timeline-item', {
         opacity: 0,
@@ -65,6 +71,7 @@ export default function Timeline({
         scrollTrigger: {
           trigger: '.timeline-item',
           start: 'top 85%',
+          once: true,
         },
       })
     }, ref)
@@ -85,6 +92,7 @@ export default function Timeline({
               title={exp.role}
               subtitle={exp.company}
               description={exp.description}
+              caseStudies={exp.caseStudies}
             />
           ))}
         </div>

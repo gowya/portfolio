@@ -1,5 +1,7 @@
 'use client'
 
+import PageHeader from '@/components/layout/PageHeader'
+import CaseStudyLinks from '@/components/projects/CaseStudyLinks'
 import { useLang } from '@/lib/i18n'
 import { BOOKING_URL } from '@/lib/links'
 
@@ -28,18 +30,9 @@ function ChevronDownIcon() {
   )
 }
 
-function ArrowRightIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-      <path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
-}
-
 const ICON_PATHS: Record<string, string> = {
-  ticket: 'M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4zM14 7v10',
-  pullRequest: 'M6 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM6 21a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 21a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM6 7v10M18 17V9a3 3 0 0 0-3-3h-4M13 4l-2 2 2 2',
-  review: 'M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6zM9.5 12l1.8 1.8 3.2-3.6',
+  search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4',
+  team: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 6.5M18.5 14.5a6.5 6.5 0 0 1 3 5.5',
   layout: 'M4 4h16v16H4zM4 9h16M9 9v11',
   sparkles: 'M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z',
   chart: 'M4 20h16M7 16v-4M12 16V8M17 16v-7',
@@ -54,38 +47,85 @@ function LineIcon({ name }: { name: string }) {
   )
 }
 
+interface Offer {
+  name: string
+  badge: string
+  featured: boolean
+  price: string
+  meta: string
+  listLabel: string
+  deliverables: string[]
+  note?: string
+  // Firm price: shown without "from"
+  fixedPrice?: boolean
+}
+
+function OfferCard({ offer, from, unit, cta }: { offer: Offer; from: string; unit?: string; cta: string }) {
+  return (
+    <article
+      className={`rounded-2xl bg-bg-card p-6 md:p-8 flex flex-col gap-4 ${
+        offer.featured ? 'border-[1.5px] border-accent' : 'border border-border'
+      }`}
+    >
+      <div className="flex items-center justify-between gap-3">
+        <h3 className="text-lg font-semibold text-text">{offer.name}</h3>
+        {offer.featured ? (
+          <span className="px-2.5 py-1 text-xs font-semibold text-bg bg-accent rounded-full">{offer.badge}</span>
+        ) : (
+          <span className="text-xs text-muted text-right">{offer.badge}</span>
+        )}
+      </div>
+
+      <p className="flex items-center gap-2 text-sm text-muted -mt-2">
+        <span className="text-ember"><CalendarIcon /></span>
+        {offer.meta}
+      </p>
+
+      <div>
+        <p className="flex items-baseline gap-x-2">
+          {!offer.fixedPrice && <span className="text-muted text-sm">{from}</span>}
+          <span className="text-4xl font-semibold tracking-tight text-text">{offer.price}</span>
+          {unit && <span className="text-muted text-sm">{unit}</span>}
+        </p>
+        {offer.note && <p className="mt-1 text-sm text-ember">{offer.note}</p>}
+      </div>
+
+      <div>
+        <p className="text-sm font-semibold text-text">{offer.listLabel}</p>
+        <ul className="mt-2 flex flex-col gap-2">
+          {offer.deliverables.map((item) => (
+            <li key={item} className="flex items-start gap-2 text-text/80 leading-relaxed">
+              <span className="text-ember shrink-0 mt-1"><CheckIcon /></span>
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <a
+        href={BOOKING_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={`${offer.featured ? 'btn-primary' : 'btn-ghost'} w-fit mt-auto`}
+      >
+        {cta}
+      </a>
+    </article>
+  )
+}
+
 export default function PricingView() {
   const { t } = useLang()
   const p = t.pricing
 
   return (
     <div className="min-h-screen pb-20">
-      <header
-        className="relative page-header-bg pt-40 pb-16 px-6"
-      >
-        <div className="max-w-6xl mx-auto">
-          <p className="section-label mb-4">{p.label}</p>
-          <h1 className="text-text mb-4 tracking-tight max-w-3xl leading-[1.05]" style={{ fontFamily: 'var(--font-italiana), Georgia, serif', fontSize: 'clamp(2.75rem, 6vw, 5rem)' }}>
-            {p.title}
-          </h1>
-          <p className="text-muted text-lg max-w-xl leading-relaxed">
-            {p.subtitle}
-          </p>
-        </div>
-        {/* Fade the reed background into the page at the hero's bottom edge */}
-        <div
-          className="absolute bottom-0 left-0 right-0 pointer-events-none"
-          style={{
-            height: '80px',
-            background: 'linear-gradient(to bottom, transparent, var(--bg))',
-          }}
-        />
-      </header>
+      <PageHeader label={p.label} title={p.title} subtitle={p.subtitle} />
 
       <div className="px-6 pt-8">
         <div className="max-w-6xl mx-auto">
 
-          {/* How I work • ticket → pull request → review */}
+          {/* How I work: problem, design, launch */}
           <ol className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-10">
             {p.steps.map((step) => (
               <li key={step.title} className="flex items-start gap-3 rounded-xl bg-surface px-4 py-3">
@@ -98,85 +138,28 @@ export default function PricingView() {
             ))}
           </ol>
 
-          {/* Step 1 • Diagnostic */}
-          <section className="rounded-2xl border border-border bg-bg-card p-6 md:p-8 flex flex-col md:flex-row md:items-center gap-6 md:gap-10">
-            <div className="flex-1 flex flex-col gap-2">
-              <h2 className="text-lg font-semibold text-text">
-                {p.diagnostic.name}
-                <span className="font-normal text-muted"> · {p.diagnostic.tagline}</span>
-              </h2>
-              <p className="text-text/80 leading-relaxed max-w-xl">{p.diagnostic.description}</p>
+          {/* One-off offers: build or improve */}
+          <section>
+            <h2 className="section-label mb-4">{p.startLabel}</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {p.starters.map((offer) => (
+                <OfferCard key={offer.name} offer={offer} from={p.from} cta={t.bookCall} />
+              ))}
             </div>
-            <div className="flex items-center justify-between md:justify-end gap-6 md:gap-10">
-              <div className="md:text-right">
-                <p className="flex items-baseline md:justify-end gap-x-2">
-                  <span className="text-muted text-sm">{p.from}</span>
-                  <span className="text-3xl font-semibold tracking-tight text-text">{p.diagnostic.price}</span>
-                </p>
-                <p className="text-sm text-ember">{p.diagnostic.note}</p>
-              </div>
-              <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="btn-ghost">
-                {p.cta}
-                <ArrowRightIcon />
-              </a>
+            <CaseStudyLinks label={t.goFurther} slugs={['vela', 'parcours-upgrade']} />
+          </section>
+
+          <section className="mt-14">
+            <h2 className="section-label mb-4">{p.monthlyLabel}</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {p.plans.map((plan) => (
+                <OfferCard key={plan.name} offer={plan} from={p.from} unit={p.perMonth} cta={t.bookCall} />
+              ))}
             </div>
           </section>
 
-          {/* Step 2 • monthly plans */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-            {p.plans.map((plan) => (
-              <section
-                key={plan.name}
-                className={`rounded-2xl bg-bg-card p-6 md:p-8 flex flex-col gap-4 ${
-                  plan.featured ? 'border-[1.5px] border-accent' : 'border border-border'
-                }`}
-              >
-                <div className="flex items-center justify-between gap-3">
-                  <h2 className="text-lg font-semibold text-text">{plan.name}</h2>
-                  {plan.featured ? (
-                    <span className="px-2.5 py-1 text-xs font-semibold text-bg bg-accent rounded-full">{plan.badge}</span>
-                  ) : (
-                    <span className="text-xs text-muted">{plan.badge}</span>
-                  )}
-                </div>
-
-                <p className="flex items-center gap-2 text-sm text-muted -mt-2">
-                  <span className="text-ember"><CalendarIcon /></span>
-                  {plan.meta}
-                </p>
-
-                <p className="flex items-baseline gap-x-2">
-                  <span className="text-muted text-sm">{p.from}</span>
-                  <span className="text-4xl font-semibold tracking-tight text-text">{plan.price}</span>
-                  <span className="text-muted text-sm">{p.perMonth}</span>
-                </p>
-
-                <div>
-                  <p className="text-sm font-semibold text-text">{plan.listLabel}</p>
-                  <ul className="mt-2 flex flex-col gap-2">
-                    {plan.deliverables.map((item) => (
-                      <li key={item} className="flex items-start gap-2 text-text/80 leading-relaxed">
-                        <span className="text-ember shrink-0 mt-1"><CheckIcon /></span>
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <a
-                  href={BOOKING_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`${plan.featured ? 'btn-primary' : 'btn-ghost'} w-fit mt-auto`}
-                >
-                  {p.cta}
-                  <ArrowRightIcon />
-                </a>
-              </section>
-            ))}
-          </div>
-
           <p className="text-sm text-muted mt-4">{p.billing} {p.vat}</p>
+          <CaseStudyLinks label={t.goFurther} slugs={['trial-by-card', 'design-system']} />
 
           {/* Add-ons */}
           <section className="mt-14">

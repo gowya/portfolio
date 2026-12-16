@@ -6,23 +6,33 @@ export const vela: LocalizedProject = {
     id: '8',
     slug: 'vela',
     title: "Un SaaS santé conçu et codé seule avec l'IA",
+    seoTitle: 'Créer un SaaS avec Claude Code : le cas Vela',
     tagline: 'Le logiciel de suivi patient qui ne se fait jamais remarquer pendant la consultation',
     description:
-      "Un SaaS de gestion de patientèle pour psys, sexologues et coachs. Marque, design system, front Next.js, base de données, conformité RGPD et tests utilisateurs : tout, de A à Z, avec Claude Code branché sur le design system.",
+      "Un SaaS de gestion de patientèle pour psys, sexologues et coachs. De l'idée au produit testé par une praticienne : marque, parcours, écrans, données personnelles et développement avec Claude Code.",
     coverImage: '/projects/vela/vela-film-poster.jpg',
     coverVideo: '/projects/vela/vela-film.mp4',
-    tags: ['IA', 'Design System', 'Discovery', 'Freelance'],
+    tags: ['IA', 'Design System', 'Discovery', 'Side project'],
     caseStudyUrl: 'https://velaconsult.vercel.app/demo',
     featured: true,
     role: 'Product Designer & développeuse',
     company: 'Vela, projet perso',
     period: '2026',
-    status: 'MVP testé, archivé en oct. 2026',
+    status: 'MVP arrêté en oct. 2026, démo en ligne',
     team: 'Solo, avec Claude Code',
-    metrics: [
-      { value: '100%', label: 'conçu et codé avec Claude Code' },
-      { value: '2', label: 'tests utilisateurs, dont une praticienne en activité' },
-      { value: '0', label: 'valeur hard-codée dans le code' },
+    decisions: [
+      {
+        title: "Le design system d'abord",
+        text: 'Les tokens et les composants étaient posés avant le premier écran. Claude Code pioche dedans, et chaque nouvel écran reste cohérent.',
+      },
+      {
+        title: "Une interface qui s'efface",
+        text: 'Une seule couleur forte, réservée au logo, aux liens et au bouton principal. Le praticien reste concentré sur la personne en face.',
+      },
+      {
+        title: 'Protéger les notes de séance',
+        text: "Le suivi des erreurs n'enregistre jamais l'écran : une capture pourrait contenir une note de consultation.",
+      },
     ],
     intro:
       "Les praticiens de l'accompagnement (psys, sexologues, hypnothérapeutes, coachs) qui viennent de lancer leur activité suivent leurs patients entre un carnet, Notion et leur mémoire. Les gros logiciels connus existent, mais ils coûtent cher, ils sont froids et pensés pour des cabinets installés. Avec quatre ou cinq patients en suivi, impossible de justifier l'abonnement. Vela, c'est l'outil que j'ai imaginé pour eux : aussi rigoureux qu'un logiciel médical, aussi silencieux qu'un carnet de notes. Et je l'ai fait de bout en bout, seule.",
@@ -146,21 +156,30 @@ export const vela: LocalizedProject = {
     title: 'A health SaaS designed and coded solo with AI',
     tagline: 'The patient-tracking tool that never gets noticed during a session',
     description:
-      'A practice management SaaS for psychologists, sexologists and coaches. Brand, design system, Next.js front end, database, GDPR compliance and user testing: all of it, end to end, with Claude Code plugged into the design system.',
+      'A practice management SaaS for psychologists, sexologists and coaches. From the idea to a product tested by a practitioner: brand, journeys, screens, personal data and development with Claude Code.',
     coverImage: '/projects/vela/vela-film-poster.jpg',
     coverVideo: '/projects/vela/vela-film.mp4',
-    tags: ['AI', 'Design System', 'Discovery', 'Freelance'],
+    tags: ['AI', 'Design System', 'Discovery', 'Side project'],
     caseStudyUrl: 'https://velaconsult.vercel.app/demo',
     featured: true,
     role: 'Product Designer & developer',
     company: 'Vela, personal project',
     period: '2026',
-    status: 'MVP tested, archived Oct 2026',
+    status: 'MVP stopped in Oct 2026, demo online',
     team: 'Solo, with Claude Code',
-    metrics: [
-      { value: '100%', label: 'designed and coded with Claude Code' },
-      { value: '2', label: 'user tests, including one practising therapist' },
-      { value: '0', label: 'hard-coded values in the code' },
+    decisions: [
+      {
+        title: 'The design system first',
+        text: 'Tokens and components were in place before the first screen. Claude Code draws from them, so every new screen stays consistent.',
+      },
+      {
+        title: 'An interface that steps back',
+        text: 'One strong colour, kept for the logo, links and the main button. The practitioner stays focused on the person in front of them.',
+      },
+      {
+        title: 'Protecting session notes',
+        text: 'Error monitoring never records the screen: a capture could contain a consultation note.',
+      },
     ],
     intro:
       "Care practitioners (psychologists, sexologists, hypnotherapists, coaches) who have just started their practice track their patients across a notebook, Notion and their memory. The big, well-known tools exist, but they're expensive, cold and built for established clinics. With four or five patients in follow-up, the subscription is impossible to justify. Vela is the tool I imagined for them: as rigorous as medical software, as quiet as a notebook. And I built it end to end, on my own.",

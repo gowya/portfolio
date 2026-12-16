@@ -6,6 +6,7 @@ import Image from 'next/image'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useLang } from '@/lib/i18n'
+import { prefersReducedMotion } from '@/lib/motion'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -14,6 +15,7 @@ export default function AboutCTA() {
   const { t } = useLang()
 
   useEffect(() => {
+    if (prefersReducedMotion()) return
     const ctx = gsap.context(() => {
       gsap.from('.about-cta-inner', {
         opacity: 0,
@@ -23,6 +25,7 @@ export default function AboutCTA() {
         scrollTrigger: {
           trigger: '.about-cta-inner',
           start: 'top 80%',
+          once: true,
         },
       })
     }, sectionRef)
@@ -41,7 +44,6 @@ export default function AboutCTA() {
 
           {/* Left: text content: 60% */}
           <div className="relative flex-[3] p-10 sm:p-14 flex flex-col justify-center min-h-[320px]">
-            <p className="section-label mb-5">{t.aboutCta.label}</p>
             <h2 className="font-display font-bold text-3xl sm:text-4xl text-text leading-tight mb-4 text-balance">
               {t.aboutCta.title}
             </h2>
@@ -52,17 +54,14 @@ export default function AboutCTA() {
               {t.aboutCta.skills.map((skill) => (
                 <span
                   key={skill}
-                  className="font-sans text-xs tracking-wide text-accent border border-accent/30 rounded px-2.5 py-0.5"
+                  className="tag"
                 >
                   {skill}
                 </span>
               ))}
             </div>
-            <Link href="/about" className="btn-primary w-fit">
+            <Link href="/about" className="btn-ghost w-fit">
               {t.aboutCta.cta}
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                <path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
             </Link>
           </div>
 
@@ -70,7 +69,7 @@ export default function AboutCTA() {
           <div className="relative flex-[2] hidden md:block">
             <Image
               src="/margaux.png"
-              alt={t.aboutCta.photoAlt}
+              alt="Margaux Francillard"
               fill
               sizes="(max-width: 1280px) 40vw, 480px"
               className="object-cover object-top"

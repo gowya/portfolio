@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getProjectBySlug, getAllSlugs } from '@/lib/projects-data'
 import CaseStudy from '@/components/projects/CaseStudy'
+import { breadcrumbJsonLd } from '@/lib/structured-data'
 
 export function generateStaticParams() {
   return getAllSlugs().map((slug) => ({ slug }))
@@ -15,7 +16,7 @@ export async function generateMetadata({
   const project = getProjectBySlug(params.slug)
   if (!project) return { title: 'Projet introuvable' }
   return {
-    title: project.title,
+    title: project.seoTitle ?? project.title,
     description: project.description,
     alternates: { canonical: `/projects/${project.slug}` },
     openGraph: {
@@ -38,5 +39,13 @@ export async function generateMetadata({
 export default function ProjectPage({ params }: { params: { slug: string } }) {
   const project = getProjectBySlug(params.slug)
   if (!project) notFound()
-  return <CaseStudy slug={params.slug} />
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd(project)) }}
+      />
+      <CaseStudy slug={params.slug} />
+    </>
+  )
 }

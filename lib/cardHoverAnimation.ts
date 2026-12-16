@@ -1,8 +1,10 @@
 import gsap from 'gsap'
+import { prefersReducedMotion } from './motion'
 
+// Tilt and reed overlay. Colours and the CTA frame change in CSS, so they follow the theme
 export function applyCardHoverAnimation(card: HTMLElement): () => void {
   if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return () => {}
-  if (window.innerWidth < 768) return () => {}
+  if (window.innerWidth < 768 || prefersReducedMotion()) return () => {}
 
   // Inject reed glass overlay as first child so content sits above it
   const overlay = document.createElement('div')
@@ -18,12 +20,6 @@ export function applyCardHoverAnimation(card: HTMLElement): () => void {
   ].join(';')
   card.insertBefore(overlay, card.firstChild)
 
-  // Capture default colours for clean reset
-  const title = card.querySelector<HTMLElement>('h2, h3')
-  const cta   = card.querySelector<HTMLElement>('[data-card-cta]')
-  const defaultBorderColor = getComputedStyle(card).borderColor
-  const defaultTitleColor  = title ? getComputedStyle(title).color : ''
-
   // Tilt setup
   gsap.set(card, { transformPerspective: 600, transformOrigin: 'center center' })
   const setRotY = gsap.quickTo(card, 'rotationY', { duration: 0.35, ease: 'power3.out' })
@@ -31,9 +27,7 @@ export function applyCardHoverAnimation(card: HTMLElement): () => void {
 
   const onEnter = () => {
     gsap.to(overlay, { opacity: 0.35, duration: 0.4, ease: 'power2.out' })
-    gsap.to(card,    { scale: 1.015, borderColor: 'rgba(184,92,42,0.4)', duration: 0.3, ease: 'power2.out' })
-    if (title) gsap.to(title, { color: '#B85C2A', duration: 0.3, ease: 'power2.out' })
-    if (cta)   gsap.to(cta,   { x: 6, duration: 0.25, ease: 'power2.out' })
+    gsap.to(card,    { scale: 1.015, duration: 0.3, ease: 'power2.out' })
   }
 
   const onMove = (e: MouseEvent) => {
@@ -46,9 +40,7 @@ export function applyCardHoverAnimation(card: HTMLElement): () => void {
 
   const onLeave = () => {
     gsap.to(overlay, { opacity: 0, duration: 0.3 })
-    gsap.to(card,    { rotationX: 0, rotationY: 0, scale: 1, borderColor: defaultBorderColor, duration: 0.5, ease: 'power2.out' })
-    if (title) gsap.to(title, { color: defaultTitleColor, duration: 0.25, ease: 'power2.in' })
-    if (cta)   gsap.to(cta,   { x: 0, duration: 0.25, ease: 'power2.in' })
+    gsap.to(card,    { rotationX: 0, rotationY: 0, scale: 1, duration: 0.5, ease: 'power2.out' })
   }
 
   card.addEventListener('mouseenter', onEnter)

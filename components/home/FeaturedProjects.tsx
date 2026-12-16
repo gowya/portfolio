@@ -7,6 +7,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import type { Project } from '@/lib/types'
 import { applyCardHoverAnimation } from '@/lib/cardHoverAnimation'
 import { useLang, getFeaturedProjects } from '@/lib/i18n'
+import { prefersReducedMotion } from '@/lib/motion'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -21,36 +22,30 @@ function ProjectCard({ project, isHero }: { project: Project; isHero: boolean })
   }, [])
 
   return (
-    <Link href={`/projects/${project.slug}`} className="block h-full">
+    <Link href={`/projects/${project.slug}`} className="group block h-full">
       <div
         ref={cardRef}
-        className="feat-card relative overflow-hidden h-full flex flex-col"
-        style={{
-          background: 'var(--bg-card)',
-          border: '0.5px solid var(--border)',
-          borderRadius: '12px',
-          padding: isHero ? '40px' : '32px',
-          minHeight: isHero ? '260px' : '200px',
-          willChange: 'transform',
-        }}
+        className={`feat-card relative overflow-hidden h-full flex flex-col rounded-2xl border border-border bg-bg-card transition-colors will-change-transform group-hover:border-accent/40 ${
+          isHero ? 'p-8 sm:p-10' : 'p-8'
+        }`}
       >
         {/* Content: sits above utility-injected overlay via DOM order */}
         <div className="relative z-10 flex flex-col flex-1">
-          <p className="meta opacity-60 mb-4">
+          <p className="meta mb-4">
             {project.tags.slice(0, 3).join(' · ')}
           </p>
 
-          <h3 className={`font-sans font-bold text-text leading-tight mb-3 ${isHero ? 'text-xl sm:text-2xl' : 'text-lg sm:text-xl'}`}>
+          <h3 className={`font-display font-bold text-text leading-tight mb-3 transition-colors group-hover:text-accent ${isHero ? 'text-xl sm:text-2xl' : 'text-lg sm:text-xl'}`}>
             {project.title}
           </h3>
 
-          <p className="text-muted text-sm leading-relaxed line-clamp-2">
+          <p className="text-muted text-sm leading-relaxed max-w-2xl">
             {project.description}
           </p>
 
           <div className="mt-auto pt-5">
-            <span data-card-cta className="inline-flex items-center gap-1 text-sm text-accent">
-              {t.featured.viewCase}
+            <span className="select-frame inline-block text-sm font-medium text-accent">
+              {t.viewCase}
             </span>
           </div>
         </div>
@@ -72,6 +67,7 @@ export default function FeaturedProjects() {
   const card2 = bySlug('parcours-upgrade', 2)
 
   useEffect(() => {
+    if (prefersReducedMotion()) return
     const ctx = gsap.context(() => {
       gsap.from('.section-header', {
         opacity: 0,
@@ -103,19 +99,15 @@ export default function FeaturedProjects() {
         {/* Header */}
         <div className="section-header flex items-end justify-between mb-12">
           <div>
-            <p className="section-label mb-3">{t.featured.label}</p>
             <h2 className="font-display font-bold text-3xl sm:text-4xl text-text">
               {t.featured.title}
             </h2>
           </div>
           <Link
             href="/projects"
-            className="hidden sm:inline-flex items-center gap-2 text-sm text-muted hover:text-text transition-colors"
+            className="hidden sm:inline text-sm text-muted underline-offset-4 hover:text-text hover:underline transition-colors"
           >
-            {t.featured.viewAll}
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-              <path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
+            {t.featured.viewAllProjects}
           </Link>
         </div>
 

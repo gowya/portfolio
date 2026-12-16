@@ -15,8 +15,8 @@
   --color-surface:    26 24 22;
   --color-border:     38 34 32;
   --color-text:       240 230 211;
-  --color-muted:      122 98 72;
-  --color-accent:     184 92 42;
+  --color-muted:      156 130 102;
+  --color-accent:     200 104 50;
   --color-accent-dim: 155 77 34;
   --color-ember:      212 115 59;
   --color-sienna:     122 59 30;
@@ -25,8 +25,8 @@
   --bg:      #0a0a0a;
   --bg-card: #0f0d0b;
   --text:    #F0E6D3;
-  --accent:  #B85C2A;
-  --muted:   #7A6248;
+  --accent:  #C86832;
+  --muted:   #9C8266;
   --border:  #262220;
 
   /* Card hover overlay */
@@ -36,9 +36,9 @@
   --card-overlay-stripe-b: rgba(180,100,30,0.03);
   --card-overlay-stripe-c: rgba(255,255,255,0.006);
 
-  /* Scrolled navbar */
-  --nav-scrolled-bg:     rgba(10, 8, 6, 0.4);
-  --nav-scrolled-border: rgba(255, 255, 255, 0.06);
+  /* Glass: 70% is the floor that keeps text readable over any image (6.3:1 over pure white) */
+  --glass-bg:     rgba(10, 8, 6, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.06);
 
   /* Hero layer variables */
   --hero-bg:            rgba(20, 12, 5, 1);
@@ -57,17 +57,17 @@
   --color-surface:    229 218 202;
   --color-border:     210 195 175;
   --color-text:       26 18 8;
-  --color-muted:      120 95 68;
-  --color-accent:     184 92 42;
+  --color-muted:      112 88 62;
+  --color-accent:     155 72 30;
   --color-accent-dim: 155 77 34;
-  --color-ember:      212 115 59;
+  --color-ember:      160 76 32;
   --color-sienna:     122 59 30;
 
   --bg:      #F5EFE6;
   --bg-card: #EDE4D6;
   --text:    #1A1208;
-  --accent:  #B85C2A;
-  --muted:   #785F44;
+  --accent:  #9B481E;
+  --muted:   #70583E;
   --border:  #D2C3AF;
 
   /* Card hover overlay */
@@ -77,15 +77,39 @@
   --card-overlay-stripe-b: rgba(120,70,20,0.04);
   --card-overlay-stripe-c: rgba(0,0,0,0.004);
 
-  /* Scrolled navbar */
-  --nav-scrolled-bg:     rgba(245, 239, 230, 0.85);
-  --nav-scrolled-border: rgba(184, 92, 42, 0.1);
+  /* Glass: same floor as the dark theme (7.8:1 over pure black) */
+  --glass-bg:     rgba(245, 239, 230, 0.7);
+  --glass-border: rgba(184, 92, 42, 0.1);
 
   --hero-bg:            rgba(245, 235, 218, 1);
   --hero-photo-overlay: linear-gradient(rgba(245,239,230,0.42), rgba(245,239,230,0.62));
   --hero-reed-top:      linear-gradient(to bottom, rgba(184,92,42,0.06) 0%, transparent 40%);
   --hero-reed-glow:     radial-gradient(ellipse at center, rgba(160,80,20,0.12) 0%, transparent 70%);
   --hero-reed-stripes:  repeating-linear-gradient(90deg, rgba(0,0,0,0.01) 0px, rgba(140,70,20,0.055) 1.5px, rgba(0,0,0,0.006) 2px, transparent 2.5px, transparent 6px);
+}
+
+/* ── Glass ───────────────────────────────────────────────────── */
+
+/* Glass surface (nav bar). Set data-theme on it to match what is behind.
+   Secondary text takes the main text colour: muted can't reach 4.5:1 on glass.
+   Kept out of @layer: it has to come after the theme variables it overrides. */
+.glass {
+  --color-muted: var(--color-text);
+  --muted: var(--text);
+  background-color: var(--glass-bg);
+  border-color: var(--glass-border);
+  color: rgb(var(--color-text));
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Solid surface for people who asked their system for less transparency or more contrast */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .glass {
+    background-color: rgb(var(--color-bg));
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
 }
 
 /* ── Base ────────────────────────────────────────────────────── */
@@ -157,43 +181,120 @@
 /* ── Utilities ───────────────────────────────────────────────── */
 
 @layer utilities {
-  .clip-text {
-    display: block;
-  }
-
   .text-balance {
     text-wrap: balance;
-  }
-
-  /* Warm vignette on images */
-  .img-vignette::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse at center, transparent 40%, rgba(12,8,6,0.5) 100%);
-    pointer-events: none;
   }
 }
 
 /* ── Components ──────────────────────────────────────────────── */
 
 @layer components {
+  /* Signature hover: the element gets selected like a Figma layer, with a frame, four
+     handles and its size (data-size, set by Cursor). Same frame on keyboard focus. */
+  .select-frame {
+    --handle: 7px;
+    --edge: rgb(var(--color-accent));
+    --fill: rgb(var(--color-bg));
+    position: relative;
+  }
+
+  .select-frame::before {
+    content: '';
+    position: absolute;
+    inset: -9px;
+    pointer-events: none;
+    opacity: 0;
+    transform: scale(1.06, 1.2);
+    transition: opacity 0.12s ease-out, transform 0.2s cubic-bezier(0.2, 1.4, 0.4, 1);
+    /* Top to bottom: handle centres, handle borders, frame edges */
+    background:
+      linear-gradient(var(--fill) 0 0) 1px 1px,
+      linear-gradient(var(--fill) 0 0) calc(100% - 1px) 1px,
+      linear-gradient(var(--fill) 0 0) 1px calc(100% - 1px),
+      linear-gradient(var(--fill) 0 0) calc(100% - 1px) calc(100% - 1px),
+      linear-gradient(var(--edge) 0 0) 0 0,
+      linear-gradient(var(--edge) 0 0) 100% 0,
+      linear-gradient(var(--edge) 0 0) 0 100%,
+      linear-gradient(var(--edge) 0 0) 100% 100%,
+      linear-gradient(var(--edge) 0 0) 0 3px,
+      linear-gradient(var(--edge) 0 0) 0 calc(100% - 3px),
+      linear-gradient(var(--edge) 0 0) 3px 0,
+      linear-gradient(var(--edge) 0 0) calc(100% - 3px) 0;
+    background-size:
+      5px 5px, 5px 5px, 5px 5px, 5px 5px,
+      var(--handle) var(--handle), var(--handle) var(--handle), var(--handle) var(--handle), var(--handle) var(--handle),
+      100% 1px, 100% 1px, 1px 100%, 1px 100%;
+    background-repeat: no-repeat;
+  }
+
+  .select-frame[data-size]::after {
+    content: attr(data-size);
+    @apply absolute left-1/2 px-1.5 py-0.5 bg-accent text-bg text-xs font-medium leading-none whitespace-nowrap rounded-sm pointer-events-none;
+    top: calc(100% + 12px);
+    opacity: 0;
+    transform: translate(-50%, -4px);
+    transition: opacity 0.12s ease-out, transform 0.2s ease-out;
+  }
+
+  .select-frame:focus-visible {
+    outline: none;
+  }
+
+  .select-frame:focus-visible::before {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .select-frame:hover::before,
+    a:hover .select-frame::before {
+      opacity: 1;
+      transform: none;
+    }
+
+    .select-frame[data-size]:hover::after {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .select-frame::before,
+    .select-frame::after {
+      transition: none !important;
+    }
+  }
+
   .tag {
     @apply inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium tracking-wide text-muted border border-border rounded-full;
   }
 
   .btn-primary {
-    @apply inline-flex items-center gap-2 px-5 py-3 bg-accent text-bg text-sm font-semibold rounded-full transition-all duration-200 hover:bg-accent-dim hover:gap-3;
+    @apply select-frame inline-flex items-center px-5 py-3 bg-accent text-bg text-sm font-semibold rounded-full;
   }
 
   .btn-ghost {
-    @apply inline-flex items-center gap-2 px-5 py-3 text-sm font-medium text-text border border-border rounded-full transition-all duration-200 hover:border-accent/50 hover:text-accent hover:gap-3;
+    @apply select-frame inline-flex items-center px-5 py-3 text-sm font-medium text-text border border-border rounded-full transition-colors duration-200 hover:border-accent/50;
   }
 
   /* Type scale (home): display H1 · H2 3xl/4xl · H3 xl/2xl · lead lg/xl
      · body base · small sm · eyebrow/meta xs */
   .section-label {
     @apply text-xs font-medium tracking-[0.2em] uppercase text-muted;
+  }
+
+  /* Page column: 1152px of content plus its side padding, so every page, the nav and
+     the footer share the same left edge */
+  .page-column {
+    @apply mx-auto px-6;
+    max-width: calc(72rem + 3rem);
+  }
+
+  /* H1 of the main pages. Italiana only exists in regular: never set it in bold */
+  .page-title {
+    @apply font-serif text-text tracking-tight;
+    font-size: clamp(2.75rem, 6vw, 5rem);
+    line-height: 1.05;
   }
 
   .lead {
@@ -209,7 +310,7 @@
     background: radial-gradient(circle, rgb(var(--color-accent) / 0.12) 0%, transparent 70%);
   }
 
-  /* Page header background: warm top glow + reed stripes (Projects, Pricing) */
+  /* Page header background: warm top glow + reed stripes (PageHeader) */
   .page-header-bg {
     background-image:
       radial-gradient(ellipse 80% 35% at 50% 0%, rgb(var(--color-accent-dim) / 0.18) 0%, transparent 60%),
