@@ -1,10 +1,16 @@
 import gsap from 'gsap'
 import { prefersReducedMotion } from './motion'
 
-// Tilt and reed overlay. Colours and the CTA frame change in CSS, so they follow the theme
+// How far the edges move towards the viewer. The angle follows the card size, so a small card
+// tilts visibly and a full-width one stays calm
+const EDGE_DEPTH_PX = 24
+const MAX_TILT_DEG = 5
+const tiltFor = (size: number) => Math.min(MAX_TILT_DEG, (Math.atan(EDGE_DEPTH_PX / (size / 2)) * 180) / Math.PI)
+
+// Tilt and reed overlay. The border and the link change in CSS (.card-link), so they follow the theme
 export function applyCardHoverAnimation(card: HTMLElement): () => void {
   if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return () => {}
-  if (window.innerWidth < 768 || prefersReducedMotion()) return () => {}
+  if (prefersReducedMotion()) return () => {}
 
   // Inject reed glass overlay as first child so content sits above it
   const overlay = document.createElement('div')
@@ -21,7 +27,7 @@ export function applyCardHoverAnimation(card: HTMLElement): () => void {
   card.insertBefore(overlay, card.firstChild)
 
   // Tilt setup
-  gsap.set(card, { transformPerspective: 600, transformOrigin: 'center center' })
+  gsap.set(card, { transformPerspective: 800, transformOrigin: 'center center' })
   const setRotY = gsap.quickTo(card, 'rotationY', { duration: 0.35, ease: 'power3.out' })
   const setRotX = gsap.quickTo(card, 'rotationX', { duration: 0.35, ease: 'power3.out' })
 
@@ -34,13 +40,15 @@ export function applyCardHoverAnimation(card: HTMLElement): () => void {
     const rect = card.getBoundingClientRect()
     const nx = ((e.clientX - rect.left) / rect.width  - 0.5) * 2
     const ny = ((e.clientY - rect.top)  / rect.height - 0.5) * 2
-    setRotY(nx * 2)
-    setRotX(-ny * 1.5)
+    setRotY(nx * tiltFor(card.offsetWidth))
+    setRotX(-ny * tiltFor(card.offsetHeight))
   }
 
   const onLeave = () => {
     gsap.to(overlay, { opacity: 0, duration: 0.3 })
-    gsap.to(card,    { rotationX: 0, rotationY: 0, scale: 1, duration: 0.5, ease: 'power2.out' })
+    gsap.to(card,    { scale: 1, duration: 0.5, ease: 'power2.out' })
+    setRotY(0)
+    setRotX(0)
   }
 
   card.addEventListener('mouseenter', onEnter)
