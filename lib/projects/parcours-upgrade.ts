@@ -5,24 +5,32 @@ export const parcoursUpgrade: LocalizedProject = {
   fr: {
     id: '2',
     slug: 'parcours-upgrade',
-    title: "Modales d'upgrade contextuelles : 9,08% contre 7,32%",
-    tagline: 'Des CTA contextuels qui convertissent mieux que les paywalls, sur le même funnel',
+    title: 'Aider les utilisateurs à choisir le bon plan payant',
+    tagline: 'Le bon message, au moment où le besoin apparaît',
     description:
-      "Refonte du parcours d'upgrade : personnaliser le message selon la situation de l'utilisateur.",
+      "Quota dépassé ou fonction bloquée : chaque situation a son message. Résultat : 9,08% de passages à un plan supérieur depuis les nouveaux boutons, contre 7,32% depuis les paywalls classiques.",
     coverImage: '/projects/parcours-upgrade.png',
     tags: ['Conversion', 'Discovery'],
     caseStudyUrl: null,
     featured: true,
     role: 'Product Designer & Lead Design System',
     company: 'Waalaxy',
-    period: 'Oct. → Nov. 2025',
+    period: 'Oct. à nov. 2025',
     status: 'Livré en production',
     team: '1 PM · 2 devs · 1 designer',
-    metrics: [
-      { value: '9,08%', label: 'de conversion depuis les CTA contextuels' },
-      { value: '7,32%', label: 'de conversion depuis les paywalls, sur le même funnel' },
-      { value: '13,61%', label: "ouverture modale depuis CTA in-app" },
-      { value: '3 CTA', label: 'personnalisés selon le flow de chaque user' },
+    decisions: [
+      {
+        title: 'Un message par situation',
+        text: 'Quota dépassé ou fonction bloquée : chaque modale nomme le problème rencontré, puis présente le plan qui le résout.',
+      },
+      {
+        title: 'Laisser choisir la durée',
+        text: "Le panier imposait l'annuel. L'utilisateur choisit maintenant au mois, au trimestre ou à l'année, et voit le prix changer.",
+      },
+      {
+        title: 'Montrer le calcul avant de payer',
+        text: 'Prorata, crédit du temps non utilisé, TVA : chaque ligne est détaillée dans le récapitulatif.',
+      },
     ],
     intro:
       "Waalaxy monétise via plusieurs plans et des add-ons. Le parcours d'upgrade existant avait un défaut structurel : l'utilisateur qui voulait passer à un plan supérieur était immédiatement redirigé vers le panier, sans jamais comprendre ce qu'il allait gagner. L'abandon arrivait avant le paiement, au moment où l'utilisateur ne trouvait pas de réponse à sa question implicite : \"est-ce que ça vaut vraiment le coup pour ma situation ?\"",
@@ -50,7 +58,7 @@ export const parcoursUpgrade: LocalizedProject = {
         ],
       },
       {
-        title: 'Lot 1 : modales comparatives contextuelles',
+        title: 'Des modales comparatives contextuelles',
         blocks: [
           {
             type: 'p',
@@ -78,7 +86,7 @@ export const parcoursUpgrade: LocalizedProject = {
         ],
       },
       {
-        title: 'Lot 3 : refonte de la modale de paiement',
+        title: 'La refonte de la modale de paiement',
         blocks: [
           {
             type: 'p',
@@ -138,33 +146,41 @@ export const parcoursUpgrade: LocalizedProject = {
       },
     ],
     learnings:
-      "Ce projet m'a confirmé quelque chose sur les parcours de conversion : le vrai blocage se cachait avant le prix et avant le formulaire de paiement, dans l'absence de lien entre le problème de l'utilisateur et la solution proposée. Une modale qui s'ouvre sans contexte crée de la méfiance. La refonte de l'order summary illustre un autre principe : la transparence réduit la friction. Montrer le calcul du prorata, c'est une ligne de plus à afficher. Et derrière, des dizaines de tickets support en moins et un utilisateur qui passe au paiement en confiance.",
+      "Ce projet m'a confirmé quelque chose sur les parcours de conversion : le vrai blocage se cachait avant le prix et avant le formulaire de paiement, dans l'absence de lien entre le problème de l'utilisateur et la solution proposée. Une modale qui s'ouvre sans contexte crée de la méfiance. La refonte de l'order summary illustre un autre principe : la transparence réduit la friction. Montrer le calcul du prorata, c'est une ligne de plus à afficher. Et derrière, un utilisateur qui passe au paiement en confiance.",
   },
 
   en: {
     id: '2',
     slug: 'parcours-upgrade',
-    title: 'Contextual upgrade modals: 9.08% vs 7.32%',
-    tagline: 'Contextual CTAs that convert better than paywalls, on the same funnel',
+    title: 'Helping users choose the right paid plan',
+    tagline: 'The right message, when the need appears',
     description:
-      "Reworking the upgrade journey: tailoring the message to each user's situation.",
+      'Quota exceeded or feature locked: each situation gets its own message. Result: 9.08% of upgrades from the new buttons, against 7.32% from the classic paywalls.',
     coverImage: '/projects/parcours-upgrade.png',
     tags: ['Conversion', 'Discovery'],
     caseStudyUrl: null,
     featured: true,
-    role: 'Product Designer & Lead Design System',
+    role: 'Product Designer & Design System Lead',
     company: 'Waalaxy',
-    period: 'Oct → Nov 2025',
+    period: 'Oct to Nov 2025',
     status: 'Shipped to production',
     team: '1 PM · 2 devs · 1 designer',
-    metrics: [
-      { value: '9.08%', label: 'conversion from contextual CTAs' },
-      { value: '7.32%', label: 'conversion from paywalls, on the same funnel' },
-      { value: '13.61%', label: 'modal open rate from in-app CTAs' },
-      { value: '3 CTAs', label: "tailored to each user's flow" },
+    decisions: [
+      {
+        title: 'One message per situation',
+        text: 'Quota exceeded or feature locked: each modal names the problem, then shows the plan that solves it.',
+      },
+      {
+        title: 'Letting people pick the period',
+        text: 'The cart forced the yearly plan. Users now choose monthly, quarterly or yearly, and see the price change.',
+      },
+      {
+        title: 'Showing the maths before payment',
+        text: 'Pro rata, credit for unused time, VAT: every line is detailed in the summary.',
+      },
     ],
     intro:
-      'Waalaxy monetizes through several plans and add-ons. The existing upgrade journey had a structural flaw: a user who wanted to move up a plan was immediately redirected to the cart, without ever understanding what they\'d gain. Abandonment happened before payment, at the moment the user couldn\'t answer their implicit question: "is this really worth it for my situation?"',
+      'Waalaxy monetises through several plans and add-ons. The existing upgrade journey had a structural flaw: a user who wanted to move up a plan was immediately redirected to the cart, without ever understanding what they\'d gain. Abandonment happened before payment, at the moment the user couldn\'t answer their implicit question: "is this really worth it for my situation?"',
     sections: [
       {
         title: "Auditing the existing flow: what wasn't working",
@@ -189,7 +205,7 @@ export const parcoursUpgrade: LocalizedProject = {
         ],
       },
       {
-        title: 'Batch 1: contextual comparison modals',
+        title: 'Contextual comparison modals',
         blocks: [
           {
             type: 'p',
@@ -217,7 +233,7 @@ export const parcoursUpgrade: LocalizedProject = {
         ],
       },
       {
-        title: 'Batch 3: redesigning the payment modal',
+        title: 'Redesigning the payment modal',
         blocks: [
           {
             type: 'p',
@@ -277,6 +293,6 @@ export const parcoursUpgrade: LocalizedProject = {
       },
     ],
     learnings:
-      "This project confirmed something about conversion journeys: the real blocker sat before the price and before the payment form, in the missing link between the user's problem and the proposed solution. A modal that opens with no context breeds distrust. The order-summary redesign illustrates another principle: transparency reduces friction. Showing the pro-rata calculation is one extra line to display. Behind it: dozens fewer support tickets, and a user who reaches payment with confidence.",
+      "This project confirmed something about conversion journeys: the real blocker sat before the price and before the payment form, in the missing link between the user's problem and the proposed solution. A modal that opens with no context breeds distrust. The order-summary redesign illustrates another principle: transparency reduces friction. Showing the pro-rata calculation is one extra line to display. Behind it: a user who reaches payment with confidence.",
   },
 }

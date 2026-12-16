@@ -6,9 +6,10 @@ export const infiniteLogin: LocalizedProject = {
     id: '12',
     slug: 'infinite-login',
     title: 'Infinite Login : faire confier ses accès LinkedIn en toute confiance',
+    seoTitle: 'Connexion LinkedIn 2FA : étude de cas UX',
     tagline: 'Plus aucune déconnexion pour les comptes en 2FA, et 18% de demandes au support en moins',
     description:
-      "Connexion LinkedIn par authentification à deux facteurs, pour que les campagnes ne s'arrêtent plus en silence. Placement au moment du problème, deux chemins selon l'utilisateur, état du compte visible. Résultat : plus aucune déconnexion en 2FA, 42% des utilisateurs connectés ainsi, -18% de demandes au support.",
+      'Connexion LinkedIn en 2FA chez Waalaxy : plus aucune déconnexion, 42% des utilisateurs connectés ainsi et 18% de demandes au support en moins.',
     coverImage: '/projects/infinite-login.webp',
     coverVideo: '/projects/infinite-login/infinite-login-film.mp4',
     tags: ['Sécurité', 'UX writing'],
@@ -16,14 +17,22 @@ export const infiniteLogin: LocalizedProject = {
     featured: false,
     role: 'Product Designer & Lead Design System',
     company: 'Waalaxy',
-    period: '2025 → Janv. 2026',
+    period: '2025 à janv. 2026',
     status: 'Livré en production en janvier 2026',
     team: '1 PM · 2 devs · 1 designer',
-    metrics: [
-      { value: '0', label: 'déconnexion pour les comptes connectés en 2FA' },
-      { value: '42%', label: 'des utilisateurs connectés via la 2FA (avril-mai 2026)' },
-      { value: '-18%', label: 'de demandes au support, de janvier à avril 2026' },
-      { value: 'FR + EN', label: 'parcours et microcopy conçus dans les deux langues' },
+    decisions: [
+      {
+        title: 'Proposer au moment du problème',
+        text: "La nouvelle connexion devait vivre dans les réglages. Nous l'avons placée dans la fenêtre de reconnexion, là où l'utilisateur vit la coupure.",
+      },
+      {
+        title: 'Une question, deux chemins',
+        text: 'Avez-vous déjà la 2FA ? Chacun déplie son parcours, avec la durée ou les conditions annoncées avant de commencer.',
+      },
+      {
+        title: "Montrer l'état du compte",
+        text: 'Connecté en vert, interrompu en orange, avec un bouton pour se reconnecter. Avant, la coupure se découvrait une à deux semaines trop tard.',
+      },
     ],
     intro:
       "Waalaxy automatise la prospection sur LinkedIn : en général, 150 actions par jour et par utilisateur. Quand LinkedIn a renforcé sa sécurité, la connexion simple s'est mise à déconnecter régulièrement nos utilisateurs. Pour un outil d'automatisation, c'est le pire scénario : les campagnes s'arrêtent sans bruit. D'après le support, les utilisateurs s'en rendaient compte une à deux semaines trop tard. À 150 actions par jour, cela représente 1 000 à 2 000 actions qui ne partaient pas.",
@@ -193,22 +202,30 @@ export const infiniteLogin: LocalizedProject = {
     title: 'Infinite Login: getting users to trust us with their LinkedIn access',
     tagline: 'No more disconnections for 2FA accounts, and 18% fewer support requests',
     description:
-      'A LinkedIn connection through two-factor authentication, so campaigns stop halting silently. Placed where the problem happens, two paths depending on the user, a visible account state. Result: no more disconnections on 2FA, 42% of users connected this way, -18% support requests.',
+      'LinkedIn 2FA login at Waalaxy: no more disconnections, 42% of users connected this way and 18% fewer support requests.',
     coverImage: '/projects/infinite-login.webp',
     coverVideo: '/projects/infinite-login/infinite-login-film.mp4',
     tags: ['Security', 'UX writing'],
     caseStudyUrl: null,
     featured: false,
-    role: 'Product Designer & Lead Design System',
+    role: 'Product Designer & Design System Lead',
     company: 'Waalaxy',
-    period: '2025 → Jan 2026',
+    period: '2025 to Jan 2026',
     status: 'Shipped to production in January 2026',
     team: '1 PM · 2 devs · 1 designer',
-    metrics: [
-      { value: '0', label: 'disconnections for accounts connected through 2FA' },
-      { value: '42%', label: 'of users connected through 2FA (April-May 2026)' },
-      { value: '-18%', label: 'support requests, January to April 2026' },
-      { value: 'FR + EN', label: 'flow and microcopy designed in both languages' },
+    decisions: [
+      {
+        title: 'Offering it when the problem hits',
+        text: 'The new login was meant to live in the settings. We placed it in the reconnection window, right where users face the disconnection.',
+      },
+      {
+        title: 'One question, two paths',
+        text: 'Do you already have 2FA? Each user opens their own path, with the time or the requirements stated before they start.',
+      },
+      {
+        title: 'Showing the account status',
+        text: 'Connected in green, interrupted in orange, with a button to reconnect. Before, users found out one to two weeks too late.',
+      },
     ],
     intro:
       'Waalaxy automates LinkedIn prospecting: usually 150 actions a day per user. When LinkedIn tightened its security, simple login started disconnecting our users regularly. For an automation tool, that is the worst case: campaigns stop silently. According to support, users noticed one to two weeks too late. At 150 actions a day, that meant 1,000 to 2,000 actions that never went out.',

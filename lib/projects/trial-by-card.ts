@@ -5,27 +5,36 @@ export const trialByCard: LocalizedProject = {
   fr: {
     id: '1',
     slug: 'trial-by-card',
-    title: 'Essai avec carte bancaire : ×2,5 sur les abonnements Business',
-    tagline: "Transformer un creux du flow d'entrée en machine à conversion",
+    title: 'Essai avec carte bancaire : ×2,5 sur les premiers abonnements Business',
+    seoTitle: 'Essai gratuit SaaS avec ou sans carte bancaire : test A/B',
+    tagline: "Montrer la valeur du produit dès la fin de l'inscription",
     description:
-      "Conception d'un flow de fin d'onboarding pour améliorer la valeur perçue de l'app : audit, A/B tests, contraintes légales et cognitives. Résultat : +25% d'utilisateurs qui ajoutent leur CB, et ×2,5 sur les premiers abonnements Business.",
+      "Refonte de la fin de l'inscription, testée avec et sans carte bancaire. Résultat : +25% d'utilisateurs ajoutent leur carte, et 2,5 fois plus de premiers abonnements Business.",
     coverImage: '/projects/trial-by-card.png',
     tags: ['Conversion'],
     caseStudyUrl: null,
     featured: true,
     role: 'Product Designer & Lead Design System',
     company: 'Waalaxy',
-    period: 'Oct. → Déc. 2025',
+    period: 'Oct. à déc. 2025',
     status: 'Livré en production',
     team: '1 PM · 1 dev growth · 1 designer',
-    metrics: [
-      { value: '×2,5', label: 'sur la part de Business dans les premiers abonnements (~10% → 25%)' },
-      { value: '+25%', label: "d'utilisateurs qui ajoutent leur CB" },
-      { value: '100%', label: 'des nouveaux users ont un trial' },
-      { value: '2 sem.', label: 'de délai avant la première release' },
+    decisions: [
+      {
+        title: "Mettre en avant le « 0€ aujourd'hui »",
+        text: "C'était l'argument principal, et il se perdait dans la page. J'en ai fait l'information la plus visible.",
+      },
+      {
+        title: 'Rendre la sortie évidente',
+        text: "Des utilisateurs ne trouvaient pas comment passer l'essai, et finissaient au support. Le bouton de sortie est devenu visible.",
+      },
+      {
+        title: 'Garder un essai sans carte',
+        text: 'Ceux qui refusent de donner leur carte ont quand même 2 semaines gratuites. Tous les nouveaux utilisateurs démarrent sur un essai.',
+      },
     ],
     intro:
-      "L'idée du trial by card existait déjà. L'équipe growth testait une version basique qui exposait 33% des nouveaux users à une page de collecte de CB en échange d'un accès Business gratuit. Les résultats étaient là, mais le flow n'avait jamais été designé. Aucune réflexion sur la hiérarchie de l'information, le wording, la gestion de la charge cognitive ou la conformité légale. C'est à ce moment que le projet est passé à l'équipe produit.",
+      "L'idée du trial by card existait déjà. L'équipe growth testait une version basique qui exposait 33% des nouveaux utilisateurs à une page de collecte de CB en échange d'un accès Business gratuit. Les résultats étaient là, mais le flow n'avait jamais été designé. Aucune réflexion sur la hiérarchie de l'information, le wording, la gestion de la charge cognitive ou la conformité légale. C'est à ce moment que le projet est passé à l'équipe produit.",
     sections: [
       {
         title: 'Comprendre avant de concevoir',
@@ -88,7 +97,7 @@ export const trialByCard: LocalizedProject = {
           },
           {
             type: 'p',
-            text: "On a conservé le split 50/50 entre Business et Advanced, mais on a enrichi chaque variante avec le choix de la périodicité : monthly ou yearly. L'utilisateur pouvait donc choisir son niveau d'engagement sur le plan ET sur la durée.",
+            text: "On a conservé le split 50/50 entre Business et Advanced, mais on a enrichi chaque variante avec le choix de la périodicité : monthly ou yearly. L'utilisateur pouvait donc choisir son niveau d'engagement sur le plan et sur la durée.",
           },
           {
             type: 'img',
@@ -153,30 +162,38 @@ export const trialByCard: LocalizedProject = {
       },
     ],
     learnings:
-      "Ce projet m'a confirmé quelque chose : la friction perçue est souvent plus grande que la friction réelle. Demander une CB, c'est techniquement 7 champs. Mais psychologiquement, c'est un acte de confiance. Mon boulot, c'était de gérer l'émotion autour de cet acte. L'autre apprentissage : ne pas supposer qu'on sait ce qui va convertir. L'Advanced qui surperforme sur le Business était contre-intuitif. Sans l'A/B test, on n'aurait pas su. Enfin : la vitesse était possible ici parce qu'on avait un Design System solide. Le DS n'était pas visible sur la prod, mais il était dans le délai hihi.",
+      "Ce projet m'a confirmé quelque chose : la friction perçue est souvent plus grande que la friction réelle. Demander une CB, c'est techniquement 7 champs. Mais psychologiquement, c'est un acte de confiance. Mon boulot, c'était de gérer l'émotion autour de cet acte. L'autre apprentissage : ne pas supposer qu'on sait ce qui va convertir. L'Advanced qui surperforme sur le Business était contre-intuitif. Sans l'A/B test, on n'aurait pas su. Enfin : la première release est sortie en 2 semaines parce qu'on avait un Design System solide. Le DS n'était pas visible sur la prod, mais il était dans le délai.",
   },
 
   en: {
     id: '1',
     slug: 'trial-by-card',
-    title: 'Card-required free trial: ×2.5 on Business subscriptions',
-    tagline: 'Turning a gap in the entry flow into a conversion engine',
+    title: 'Card-required free trial: ×2.5 on first Business subscriptions',
+    tagline: 'Showing what the product is worth right after sign-up',
     description:
-      "Designing an end-of-onboarding flow to lift the app's perceived value: audit, A/B tests, legal and cognitive constraints. The redesign drove a +25% increase in users adding their card, and ×2.5 on first Business subscriptions.",
+      "Redesign of the end of sign-up, tested with and without a bank card. Result: +25% of users adding their card, and 2.5 times as many first Business subscriptions.",
     coverImage: '/projects/trial-by-card.png',
     tags: ['Conversion'],
     caseStudyUrl: null,
     featured: true,
-    role: 'Product Designer & Lead Design System',
+    role: 'Product Designer & Design System Lead',
     company: 'Waalaxy',
-    period: 'Oct → Dec 2025',
+    period: 'Oct to Dec 2025',
     status: 'Shipped to production',
     team: '1 PM · 1 growth dev · 1 designer',
-    metrics: [
-      { value: '×2.5', label: 'on the Business share of first subscriptions (~10% → 25%)' },
-      { value: '+25%', label: 'increase in users adding their card' },
-      { value: '100%', label: 'of new users get a trial' },
-      { value: '2 wks', label: 'to the first release' },
+    decisions: [
+      {
+        title: 'Putting "€0 today" first',
+        text: 'It was the main argument, and it was getting lost on the page. I made it the most visible piece of information.',
+      },
+      {
+        title: 'Making the way out obvious',
+        text: "Some users couldn't find how to skip the trial and ended up contacting support. The exit button became visible.",
+      },
+      {
+        title: 'Keeping a trial without a card',
+        text: 'People who decline to give their card still get 2 free weeks. Every new user starts on a trial.',
+      },
     ],
     intro:
       "The trial-by-card idea already existed. The growth team was testing a basic version that exposed 33% of new users to a card-collection page in exchange for free Business access. The results were there, but the flow had never actually been designed. No thinking about information hierarchy, wording, cognitive load or legal compliance. That's when the project moved over to the product team.",
@@ -307,6 +324,6 @@ export const trialByCard: LocalizedProject = {
       },
     ],
     learnings:
-      "This project confirmed something for me: perceived friction is often bigger than real friction. Asking for a card is technically seven fields. But psychologically, it's an act of trust. My job was to manage the emotion around that act. The other lesson: don't assume you know what will convert. Advanced outperforming Business was counter-intuitive. Without the A/B test, we'd never have known. And finally: the speed was only possible here because we had a solid Design System. The DS wasn't visible in production, but it was in the timeline ;)",
+      "This project confirmed something for me: perceived friction is often bigger than real friction. Asking for a card is technically seven fields. But psychologically, it's an act of trust. My job was to manage the emotion around that act. The other lesson: don't assume you know what will convert. Advanced outperforming Business was counter-intuitive. Without the A/B test, we'd never have known. And finally: the first release went out in 2 weeks because we had a solid Design System. The DS wasn't visible in production, but it was in the timeline.",
   },
 }

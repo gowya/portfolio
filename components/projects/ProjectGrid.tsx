@@ -7,10 +7,11 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import type { Project } from '@/lib/types'
 import { applyCardHoverAnimation } from '@/lib/cardHoverAnimation'
 import { useLang } from '@/lib/i18n'
+import { prefersReducedMotion } from '@/lib/motion'
 
 gsap.registerPlugin(ScrollTrigger)
 
-function ProjectCard({ project, index }: { project: Project; index: number }) {
+function ProjectCard({ project }: { project: Project }) {
   const articleRef = useRef<HTMLElement>(null)
   const { t } = useLang()
 
@@ -22,13 +23,12 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
   }, [])
 
   return (
-    <Link href={`/projects/${project.slug}`} className="block project-item">
+    <Link href={`/projects/${project.slug}`} className="group block project-item">
       <article
         ref={articleRef}
-        className="relative border border-border rounded-2xl overflow-hidden h-full"
-        style={{ background: 'var(--bg-card)', willChange: 'transform' }}
+        className="relative border border-border bg-bg-card rounded-2xl overflow-hidden h-full transition-colors will-change-transform group-hover:border-accent/40"
       >
-        <div className="relative p-6 sm:p-7">
+        <div className="relative h-full flex flex-col items-start p-6 sm:p-7">
           <div className="flex flex-wrap gap-2 mb-4">
             {project.tags.map((tag) => (
               <span key={tag} className="tag">
@@ -37,18 +37,15 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             ))}
           </div>
 
-          <h2 className="font-display font-semibold text-lg text-text mb-3 leading-snug">
+          <h2 className="font-display font-bold text-lg sm:text-xl text-text mb-3 leading-tight transition-colors group-hover:text-accent">
             {project.title}
           </h2>
-          <p className="text-muted text-sm leading-relaxed">
+          <p className="text-muted text-sm leading-relaxed mb-5">
             {project.description}
           </p>
 
-          <span data-card-cta className="inline-flex items-center gap-1.5 mt-5 text-sm font-medium text-accent">
-            {t.projectGrid.viewCase}
-            <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true">
-              <path d="M2 6.5h9M6.5 2l4.5 4.5L6.5 11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
+          <span className="select-frame mt-auto text-sm font-medium text-accent">
+            {t.viewCase}
           </span>
         </div>
       </article>
@@ -68,6 +65,7 @@ export default function ProjectGrid({ projects }: { projects: Project[] }) {
     : projects
 
   useEffect(() => {
+    if (prefersReducedMotion()) return
     const ctx = gsap.context(() => {
       gsap.from('.project-item', {
         opacity: 0,
@@ -78,6 +76,7 @@ export default function ProjectGrid({ projects }: { projects: Project[] }) {
         scrollTrigger: {
           trigger: '.project-item',
           start: 'top 88%',
+          once: true,
         },
       })
     }, gridRef)
@@ -114,8 +113,8 @@ export default function ProjectGrid({ projects }: { projects: Project[] }) {
 
       {/* Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-8">
-        {filtered.map((project, i) => (
-          <ProjectCard key={project.id} project={project} index={i} />
+        {filtered.map((project) => (
+          <ProjectCard key={project.id} project={project} />
         ))}
       </div>
 

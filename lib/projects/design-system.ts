@@ -6,24 +6,34 @@ export const designSystem: LocalizedProject = {
     id: '6',
     slug: 'design-system',
     title: 'WAATOM : un design system construit de zéro',
+    seoTitle: 'Créer un design system de zéro : le cas WAATOM',
     tagline: "Product Designer & Lead Design System chez Waalaxy. WAATOM, c'est le nom du bébé.",
     description:
-      "Construction du design system de Waalaxy depuis zéro : audit complet, fondations en tokens, triangle Main Component/Storybook/documentation, process de contribution et de deprecation. Puis la suite logique : brancher un design system sur Claude via MCP.",
+      "Construction du design system de Waalaxy depuis zéro : audit de l'existant, bases communes, composants identiques dans Figma et dans le code, documentation, et accompagnement des équipes.",
     coverImage: '/projects/design-system.png',
     tags: ['Design System'],
     caseStudyUrl: null,
     featured: false,
     role: 'Lead Design System & Product Designer',
     company: 'Waalaxy',
-    period: 'Nov. 2023 → Juil. 2026',
+    period: 'Nov. 2023 à juil. 2026',
     status: 'Livré en production',
-    metrics: [
-      { value: '∅', label: 'zéro DS existant au départ' },
-      { value: '2024', label: 'formation Design System Expertise' },
-      { value: '30 min', label: 'ateliers mensuels avec les devs' },
+    decisions: [
+      {
+        title: 'Commencer par un audit',
+        text: "J'ai listé toutes les variantes de l'app, jusqu'à chaque façon de fermer une modale, pour voir où était le vrai désordre.",
+      },
+      {
+        title: 'Figma, code et doc alignés',
+        text: 'Un composant existe dans la library, dans Storybook et dans la documentation. Les trois avancent ensemble.',
+      },
+      {
+        title: 'Rendre les équipes autonomes',
+        text: 'Trois niveaux de contribution, et des reviews menées par les contributeurs formés. Les retours pour « maquette non respectée » sont tombés à zéro.',
+      },
     ],
     intro:
-      "Au début, WAATOM c'était un dossier Figma avec des composants qui se ressemblaient sans jamais être vraiment pareils. Trois boutons \"primary\" avec trois radius différents. Un input qui existait en quatre versions selon qui l'avait fait. Les devs recodaient à chaque fois ce qui existait déjà, juste un peu différemment.",
+      "Au début, WAATOM, c'était un dossier Figma avec des composants qui se ressemblaient sans jamais être vraiment pareils. Trois boutons \"primary\" avec trois radius différents. Un input qui existait en quatre versions selon qui l'avait fait. Les devs recodaient à chaque fois ce qui existait déjà, juste un peu différemment.",
     sections: [
       {
         title: 'Le point de départ',
@@ -98,13 +108,15 @@ export const designSystem: LocalizedProject = {
             caption: "Le circuit de contribution : selon ce qui existe déjà, une demande devient une contribution Light, Medium ou Heavy, puis passe en review DS",
           },
           {
-            type: 'img',
-            src: '/projects/design-system/Clipboard-20260518-193823-403.gif',
+            type: 'video',
+            src: '/projects/design-system/branches-figma.mp4',
+            poster: '/projects/design-system/branches-figma-poster.jpg',
+            autoplay: true,
             caption: 'Tuto pour contribuer sur des branches Figma [NEW], [MAJ], [FIX]',
           },
           {
             type: 'p',
-            text: "Côté rituels, j'ai posé un cadre volontairement léger : stand-up async tous les deux jours, office hours hebdo pour être dispo en direct, reviews portées par les contributeurs eux-mêmes une fois formés (l'objectif, c'est qu'ils deviennent autonomes, pas que je valide tout à vie), et une rétro trimestrielle pour prendre du recul. Pour canaliser les demandes, une automatisation Slack toute bête : une commande, un emoji, une carte qui se crée toute seule dans le bon board.",
+            text: "Côté rituels, j'ai posé un cadre volontairement léger : stand-up async tous les deux jours, office hours hebdo pour être dispo en direct, un atelier de 30 minutes chaque mois avec les devs, reviews portées par les contributeurs eux-mêmes une fois formés (l'objectif, c'est qu'ils deviennent autonomes, pas que je valide tout à vie), et une rétro trimestrielle pour prendre du recul. Pour canaliser les demandes, une automatisation Slack toute bête : une commande, un emoji, une carte qui se crée toute seule dans le bon board.",
           },
           {
             type: 'p',
@@ -163,22 +175,31 @@ export const designSystem: LocalizedProject = {
   en: {
     id: '6',
     slug: 'design-system',
-    title: 'WAATOM: a design system built from zero',
-    tagline: "Product Designer & Lead Design System at Waalaxy. WAATOM is the baby's name.",
+    title: 'WAATOM: a design system built from scratch',
+    tagline: "Product Designer & Design System Lead at Waalaxy. WAATOM is the baby's name.",
     description:
-      "Building Waalaxy's design system from zero: full audit, token foundations, the Main Component/Storybook/documentation triangle, contribution and deprecation processes. Then the logical next step: plugging a design system into Claude through MCP.",
+      "Building Waalaxy's design system from scratch: audit of the existing product, shared foundations, components identical in Figma and in code, documentation, and support for the teams.",
     coverImage: '/projects/design-system.png',
     tags: ['Design System'],
     caseStudyUrl: null,
     featured: false,
-    role: 'Lead Design System & Product Designer',
+    role: 'Design System Lead & Product Designer',
     company: 'Waalaxy',
-    period: 'Nov 2023 → Jul 2026',
+    period: 'Nov 2023 to Jul 2026',
     status: 'Shipped to production',
-    metrics: [
-      { value: '∅', label: 'zero existing DS at the start' },
-      { value: '2024', label: 'Design System Expertise training' },
-      { value: '30 min', label: 'monthly workshops with the devs' },
+    decisions: [
+      {
+        title: 'Starting with an audit',
+        text: 'I listed every variant in the app, down to each way of closing a modal, to see where the real mess was.',
+      },
+      {
+        title: 'Figma, code and docs in step',
+        text: 'A component lives in the library, in Storybook and in the documentation. All three move together.',
+      },
+      {
+        title: 'Making teams autonomous',
+        text: 'Three levels of contribution, and reviews run by trained contributors. Tickets sent back for "design not followed" dropped to zero.',
+      },
     ],
     intro:
       'At the start, WAATOM was a Figma folder full of components that looked alike without ever really matching. Three "primary" buttons with three different radii. An input that existed in four versions depending on who had made it. The devs kept recoding what already existed, just slightly differently.',
@@ -256,13 +277,15 @@ export const designSystem: LocalizedProject = {
             caption: 'The contribution flow: depending on what already exists, a request becomes a Light, Medium or Heavy contribution, then goes to DS review',
           },
           {
-            type: 'img',
-            src: '/projects/design-system/Clipboard-20260518-193823-403.gif',
+            type: 'video',
+            src: '/projects/design-system/branches-figma.mp4',
+            poster: '/projects/design-system/branches-figma-poster.jpg',
+            autoplay: true,
             caption: 'Tutorial for contributing on Figma branches [NEW], [MAJ], [FIX]',
           },
           {
             type: 'p',
-            text: "For rituals, I kept the frame deliberately light: an async stand-up every other day, weekly office hours to be available live, reviews run by the contributors themselves once trained (the goal is for them to become autonomous, so I'm not signing off on everything forever), and a quarterly retro to step back. To channel requests, a dead-simple Slack automation: one command, one emoji, and a card creates itself in the right board.",
+            text: "For rituals, I kept the frame deliberately light: an async stand-up every other day, weekly office hours to be available live, a 30-minute workshop with the devs every month, reviews run by the contributors themselves once trained (the goal is for them to become autonomous, so I'm not signing off on everything forever), and a quarterly retro to step back. To channel requests, a dead-simple Slack automation: one command, one emoji, and a card creates itself in the right board.",
           },
           {
             type: 'p',
