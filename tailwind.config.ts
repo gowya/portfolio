@@ -29,6 +29,19 @@ const config: Config = {
       boxShadow: {
         glow: '0 0 40px rgb(var(--color-accent) / 0.15)',
       },
+      keyframes: {
+        'typing-dot': {
+          '0%, 60%, 100%': { transform: 'none', opacity: '0.45' },
+          '30%': { transform: 'translateY(-4px)', opacity: '1' },
+        },
+        'fade-up': {
+          from: { transform: 'translateY(4px)', opacity: '0' },
+        },
+      },
+      animation: {
+        'typing-dot': 'typing-dot 1.1s ease-in-out infinite',
+        'fade-up': 'fade-up 0.25s ease-out',
+      },
       fontSize: {
         '7xl': ['4.5rem', { lineHeight: '1.05', letterSpacing: '-0.03em' }],
         '8xl': ['6rem', { lineHeight: '1', letterSpacing: '-0.04em' }],

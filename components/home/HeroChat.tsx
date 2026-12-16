@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useLang } from '@/lib/i18n'
-import { CHAT, SUGGESTED_IDS, findAnswerId } from '@/lib/chat-data'
+import { CHAT, FALLBACK_WAITING, SUGGESTED_IDS, findAnswerId } from '@/lib/chat-data'
 import { BOOKING_URL } from '@/lib/links'
 
 // Ids rather than text, so the conversation follows the FR/EN toggle
@@ -13,7 +13,8 @@ type Message =
   | { from: 'visitor'; text: string }
   | { from: 'margaux'; answerId: string | null }
 
-const REPLY_DELAY_MS = 600
+// Time each waiting sentence stays on screen
+const WAITING_STEP_MS = 1150
 
 function AnswerLink({ label, href }: { label: string; href: string }) {
   const className =
@@ -25,14 +26,30 @@ function AnswerLink({ label, href }: { label: string; href: string }) {
   )
 }
 
+function TypingDots() {
+  return (
+    <span aria-hidden="true" className="flex shrink-0 gap-1">
+      {[0, 150, 300].map((delay) => (
+        <span
+          key={delay}
+          className="h-1.5 w-1.5 rounded-full bg-accent motion-safe:animate-typing-dot"
+          style={{ animationDelay: `${delay}ms` }}
+        />
+      ))}
+    </span>
+  )
+}
+
 export default function HeroChat() {
   const { t, lang } = useLang()
   const [messages, setMessages] = useState<Message[]>([])
-  const [typing, setTyping] = useState(false)
+  // What Margaux is "doing" before she answers, null when she is not typing
+  const [waiting, setWaiting] = useState<{ answerId: string | null; step: number } | null>(null)
   const [input, setInput] = useState('')
   const logRef = useRef<HTMLDivElement>(null)
   const timerRef = useRef<ReturnType<typeof setTimeout>>()
 
+  const typing = waiting !== null
   const answers = CHAT[lang]
   const byId = (id: string | null) => answers.find((a) => a.id === id)
   const asked = new Set(messages.flatMap((m) => ('answerId' in m ? [m.answerId] : [])))
@@ -44,16 +61,24 @@ export default function HeroChat() {
   useEffect(() => {
     const log = logRef.current
     if (log) log.scrollTop = log.scrollHeight
-  }, [messages, typing])
+  }, [messages, waiting])
 
   const ask = (question: Message, answerId: string | null) => {
     if (typing) return
+    // Two sentences for the first question, then a single one to keep the pace
+    const steps = messages.length === 0 ? 2 : 1
     setMessages((prev) => [...prev, question])
-    setTyping(true)
-    timerRef.current = setTimeout(() => {
-      setMessages((prev) => [...prev, { from: 'margaux', answerId }])
-      setTyping(false)
-    }, REPLY_DELAY_MS)
+
+    const play = (step: number) => {
+      if (step === steps) {
+        setMessages((prev) => [...prev, { from: 'margaux', answerId }])
+        setWaiting(null)
+        return
+      }
+      setWaiting({ answerId, step })
+      timerRef.current = setTimeout(() => play(step + 1), WAITING_STEP_MS)
+    }
+    play(0)
   }
 
   const onSubmit = (e: FormEvent) => {
@@ -66,7 +91,7 @@ export default function HeroChat() {
 
   const reset = () => {
     clearTimeout(timerRef.current)
-    setTyping(false)
+    setWaiting(null)
     setMessages([])
   }
 
@@ -115,7 +140,14 @@ export default function HeroChat() {
               </div>
             )
           })}
-          {typing && <p className="text-text/60 motion-safe:animate-pulse">{t.chat.typing}</p>}
+          {waiting && (
+            <p className="flex items-center gap-3 text-text/60">
+              <TypingDots />
+              <span key={waiting.step} className="motion-safe:animate-fade-up">
+                {(byId(waiting.answerId)?.waiting ?? FALLBACK_WAITING[lang])[waiting.step]}
+              </span>
+            </p>
+          )}
         </div>
 
         <form onSubmit={onSubmit} className="relative">
