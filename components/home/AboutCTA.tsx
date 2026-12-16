@@ -60,7 +60,7 @@ export default function AboutCTA() {
                 </span>
               ))}
             </div>
-            <Link href="/about" className="btn-ghost w-fit">
+            <Link href="/about" className="btn-secondary w-fit">
               {t.aboutCta.cta}
             </Link>
           </div>

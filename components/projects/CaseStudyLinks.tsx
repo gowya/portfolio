@@ -18,7 +18,7 @@ export default function CaseStudyLinks({ slugs, label }: { slugs: string[]; labe
           <li key={slug}>
             <Link
               href={`/projects/${slug}`}
-              className="text-text underline underline-offset-4 hover:text-accent transition-colors"
+              className="link"
             >
               {title}
             </Link>

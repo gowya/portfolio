@@ -13,7 +13,7 @@ export default function GuideArticle({ slug }: { slug: string }) {
 
   return (
     <article className="max-w-3xl mx-auto px-6 pt-28 pb-16">
-      <Link href="/guides" className="text-muted text-sm underline underline-offset-4 hover:text-text transition-colors">
+      <Link href="/guides" className="link text-sm">
         {t.guides.back}
       </Link>
 
@@ -38,7 +38,7 @@ export default function GuideArticle({ slug }: { slug: string }) {
         <ul className="space-y-3">
           {guide.related.map((link) => (
             <li key={link.href}>
-              <Link href={link.href} className="text-text underline underline-offset-4 hover:text-accent transition-colors">
+              <Link href={link.href} className="link">
                 {link.label}
               </Link>
             </li>

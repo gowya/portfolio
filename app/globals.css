@@ -160,6 +160,12 @@
     background: radial-gradient(ellipse 110% 110% at 50% 50%, transparent 50%, rgba(180,150,110,0.18) 100%);
   }
 
+  /* Same keyboard focus for every button, link and card */
+  :focus-visible {
+    outline: 2px solid rgb(var(--color-accent));
+    outline-offset: 3px;
+  }
+
   ::selection {
     background-color: var(--accent);
     color: var(--bg);
@@ -189,92 +195,122 @@
 /* ── Components ──────────────────────────────────────────────── */
 
 @layer components {
-  /* Signature hover: the element gets selected like a Figma layer, with a frame, four
-     handles and its size (data-size, set by Cursor). Same frame on keyboard focus. */
-  .select-frame {
-    --handle: 7px;
-    --edge: rgb(var(--color-accent));
-    --fill: rgb(var(--color-bg));
-    position: relative;
-  }
-
-  .select-frame::before {
-    content: '';
-    position: absolute;
-    inset: -9px;
-    pointer-events: none;
-    opacity: 0;
-    transform: scale(1.06, 1.2);
-    transition: opacity 0.12s ease-out, transform 0.2s cubic-bezier(0.2, 1.4, 0.4, 1);
-    /* Top to bottom: handle centres, handle borders, frame edges */
-    background:
-      linear-gradient(var(--fill) 0 0) 1px 1px,
-      linear-gradient(var(--fill) 0 0) calc(100% - 1px) 1px,
-      linear-gradient(var(--fill) 0 0) 1px calc(100% - 1px),
-      linear-gradient(var(--fill) 0 0) calc(100% - 1px) calc(100% - 1px),
-      linear-gradient(var(--edge) 0 0) 0 0,
-      linear-gradient(var(--edge) 0 0) 100% 0,
-      linear-gradient(var(--edge) 0 0) 0 100%,
-      linear-gradient(var(--edge) 0 0) 100% 100%,
-      linear-gradient(var(--edge) 0 0) 0 3px,
-      linear-gradient(var(--edge) 0 0) 0 calc(100% - 3px),
-      linear-gradient(var(--edge) 0 0) 3px 0,
-      linear-gradient(var(--edge) 0 0) calc(100% - 3px) 0;
-    background-size:
-      5px 5px, 5px 5px, 5px 5px, 5px 5px,
-      var(--handle) var(--handle), var(--handle) var(--handle), var(--handle) var(--handle), var(--handle) var(--handle),
-      100% 1px, 100% 1px, 1px 100%, 1px 100%;
-    background-repeat: no-repeat;
-  }
-
-  .select-frame[data-size]::after {
-    content: attr(data-size);
-    @apply absolute left-1/2 px-1.5 py-0.5 bg-accent text-bg text-xs font-medium leading-none whitespace-nowrap rounded-sm pointer-events-none;
-    top: calc(100% + 12px);
-    opacity: 0;
-    transform: translate(-50%, -4px);
-    transition: opacity 0.12s ease-out, transform 0.2s ease-out;
-  }
-
-  .select-frame:focus-visible {
-    outline: none;
-  }
-
-  .select-frame:focus-visible::before {
-    opacity: 1;
-    transform: none;
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .select-frame:hover::before,
-    a:hover .select-frame::before {
-      opacity: 1;
-      transform: none;
-    }
-
-    .select-frame[data-size]:hover::after {
-      opacity: 1;
-      transform: translate(-50%, 0);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .select-frame::before,
-    .select-frame::after {
-      transition: none !important;
-    }
-  }
-
   .tag {
     @apply inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium tracking-wide text-muted border border-border rounded-full;
   }
 
-  .btn-primary {
-    @apply select-frame inline-flex items-center px-5 py-3 bg-accent text-bg text-sm font-semibold rounded-full;
+  /* Three variants only: primary, secondary, link. One hover for the whole family: accent
+     outline and accent tint. The main CTAs (primary, full-size secondary) also turn into a
+     selected Figma layer, with handles and dimensions. Filters, chat suggestions and icons
+     keep their shape: side by side, that many frames would be noisy.
+     Keyboard focus: see :focus-visible in base. */
+  .btn-primary,
+  .btn-secondary {
+    /* 3xl (24px) draws the same pill as full at this height, and animates smoothly down to 0 */
+    @apply relative inline-flex items-center justify-center min-h-11 px-5 py-2 text-sm font-medium border rounded-3xl duration-200 motion-reduce:transition-none;
+    transition-property: color, background-color, border-color, border-radius;
   }
 
-  .btn-ghost {
-    @apply select-frame inline-flex items-center px-5 py-3 text-sm font-medium text-text border border-border rounded-full transition-colors duration-200 hover:border-accent/50;
+  .btn-primary {
+    @apply bg-accent text-bg border-transparent;
+  }
+
+  /* The four handles: 8px squares centred on the corners, same size as SelectionFrame.
+     Each one is a 6px square in the page colour on top of an 8px accent square */
+  .btn-primary::after,
+  .btn-secondary:not(.btn-sm, .btn-icon)::after {
+    content: '';
+    @apply absolute -inset-1 pointer-events-none opacity-0 transition-opacity duration-200 motion-reduce:transition-none;
+    --handle-fill: linear-gradient(rgb(var(--color-bg)), rgb(var(--color-bg)));
+    --handle-line: linear-gradient(rgb(var(--color-accent)), rgb(var(--color-accent)));
+    background-image:
+      var(--handle-fill), var(--handle-fill), var(--handle-fill), var(--handle-fill),
+      var(--handle-line), var(--handle-line), var(--handle-line), var(--handle-line);
+    background-repeat: no-repeat;
+    background-size: 6px 6px, 6px 6px, 6px 6px, 6px 6px, 8px 8px, 8px 8px, 8px 8px, 8px 8px;
+    background-position:
+      left 1px top 1px, right 1px top 1px, left 1px bottom 1px, right 1px bottom 1px,
+      left top, right top, left bottom, right bottom;
+  }
+
+  /* Dimensions under the frame: Cursor.tsx measures the button and fills data-size */
+  .btn-primary[data-size]::before,
+  .btn-secondary[data-size]::before {
+    content: attr(data-size);
+    @apply absolute top-full left-1/2 z-10 -translate-x-1/2 mt-2 px-1.5 py-0.5 rounded-sm bg-accent text-bg text-xs font-medium whitespace-nowrap pointer-events-none opacity-0 transition-opacity duration-200 motion-reduce:transition-none;
+  }
+
+  .btn-secondary {
+    @apply text-text border-muted/30;
+  }
+
+  /* A selected filter is filled, with a strong outline */
+  .btn-secondary[aria-pressed="true"] {
+    @apply bg-surface border-text;
+  }
+
+  .btn-sm {
+    @apply min-h-9 px-4 py-1.5;
+  }
+
+  /* Icon format, no outline: the header would look too heavy */
+  .btn-icon {
+    @apply w-9 min-h-9 p-0 shrink-0 border-transparent;
+  }
+
+  .link {
+    @apply text-text underline decoration-1 decoration-muted rounded-sm transition-colors duration-200;
+    text-underline-offset: 5px;
+  }
+
+  /* Menus (header, footer, mobile): no line at rest, or everything would be underlined */
+  .link-quiet {
+    @apply decoration-transparent;
+  }
+
+  .link[aria-current="page"],
+  .link[aria-pressed="true"] {
+    @apply decoration-accent decoration-2;
+  }
+
+  /* Clickable surface (project and guide cards) */
+  .card-link {
+    @apply border border-border bg-bg-card rounded-2xl transition-colors duration-200;
+  }
+
+  /* Hover only where there is a pointer: on touch screens it would stick after a tap */
+  @media (hover: hover) {
+    .btn-primary:hover:not(:disabled),
+    .btn-secondary:hover:not(:disabled) {
+      @apply bg-accent/15 text-text;
+    }
+
+    .btn-primary:hover:not(:disabled),
+    .btn-secondary:hover:not(:disabled, .btn-icon) {
+      @apply border-accent;
+    }
+
+    .btn-primary:hover:not(:disabled),
+    .btn-secondary:hover:not(:disabled, .btn-sm, .btn-icon) {
+      @apply rounded-none;
+    }
+
+    .btn-primary:hover:not(:disabled)::before,
+    .btn-primary:hover:not(:disabled)::after,
+    .btn-secondary:hover:not(:disabled, .btn-sm, .btn-icon)::before,
+    .btn-secondary:hover:not(:disabled, .btn-sm, .btn-icon)::after {
+      @apply opacity-100;
+    }
+
+    .link:hover,
+    a:hover .link,
+    .card-link:hover .link {
+      @apply decoration-accent decoration-2;
+    }
+
+    .card-link:hover {
+      @apply border-muted;
+    }
   }
 
   /* Type scale (home): display H1 · H2 3xl/4xl · H3 xl/2xl · lead lg/xl

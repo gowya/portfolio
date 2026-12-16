@@ -22,18 +22,18 @@ export default function GlassSpecimens() {
             <div className="glass relative flex items-center justify-between gap-2 border-b px-4 py-2.5 text-sm">
               <span className="font-bold tracking-tight">MF</span>
               <div className="hidden sm:flex items-center gap-1">
-                <span className="rounded-full bg-surface px-3 py-1 font-medium">{t.nav.home}</span>
-                <span className="px-3 py-1 text-muted">{t.nav.work}</span>
+                <span aria-current="page" className="link link-quiet px-3 py-1 font-medium">{t.nav.home}</span>
+                <span className="px-3 py-1 font-medium">{t.nav.work}</span>
               </div>
               <span className="text-muted">
                 <ColorSwatchIcon size={14} />
               </span>
             </div>
           </div>
-          <p className="mt-2 font-mono text-xs text-muted">{note}</p>
+          <p className="mt-2 text-sm text-muted">{note}</p>
         </div>
       ))}
-      <p className="font-mono text-xs text-muted">glass · tint 70% · blur 20px · text 4.5:1 minimum over any image</p>
+      <p className="text-sm text-muted">glass · tint 70% · blur 20px · text 4.5:1 minimum over any image</p>
     </div>
   )
 }

@@ -14,11 +14,11 @@ export default function HeroSpecimens() {
         <p className="font-serif text-5xl text-text">
           <SelectionFrame>{t.hero.name}</SelectionFrame>
         </p>
-        <p className="mt-4 font-mono text-xs text-muted">SelectionFrame · accent border · accent 15%</p>
+        <p className="mt-4 text-sm text-muted">SelectionFrame · accent border · accent 15%</p>
       </div>
       <div className="md:col-span-2">
         <HeroChat />
-        <p className="mt-4 font-mono text-xs text-muted">HeroChat · bg-card · shadow-glow · rounded-3xl</p>
+        <p className="mt-4 text-sm text-muted">HeroChat · bg-card · shadow-glow · rounded-2xl</p>
       </div>
     </div>
   )

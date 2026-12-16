@@ -49,7 +49,7 @@ export default function AboutView() {
                 href={LINKEDIN_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-ghost w-fit"
+                className="btn-secondary w-fit"
               >
                 LinkedIn
               </a>

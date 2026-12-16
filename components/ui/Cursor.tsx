@@ -4,7 +4,8 @@ import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 
 const HOVERABLE = 'a, button, [role="button"]'
-const SELECTABLE = '.btn-primary, .btn-ghost'
+// The CTAs that turn into a Figma frame on hover (globals.css). The chat send icon is too small for a label
+const FRAMED = '.btn-primary:not(.btn-icon), .btn-secondary:not(.btn-sm, .btn-icon)'
 
 // GSAP needs a resolved colour: read the accent token at call time so it follows the theme
 const accent = () => `rgb(${getComputedStyle(document.documentElement).getPropertyValue('--color-accent').trim()})`
@@ -78,11 +79,13 @@ export default function Cursor() {
     }
 
     const onOver = (e: MouseEvent) => {
-      const target = (e.target as Element).closest<HTMLElement>(HOVERABLE)
-      if (!target) return
-      // Figma-style size badge, drawn in CSS by .select-frame
-      if (target.matches(SELECTABLE)) target.dataset.size = `${target.offsetWidth} × ${target.offsetHeight}`
+      if (!(e.target as Element).closest(HOVERABLE)) return
       hovering.current = true
+
+      // Dimensions shown under the frame, like a selected layer in Figma
+      const framed = (e.target as Element).closest<HTMLElement>(FRAMED)
+      if (framed) framed.dataset.size = `${framed.offsetWidth} × ${framed.offsetHeight}`
+
       gsap.to(el, {
         width: 40, height: 40,
         opacity: 0.3,

@@ -17,7 +17,7 @@ export default function BookingBlock({ withPricing = false }: { withPricing?: bo
           {t.bookCall}
         </a>
         {withPricing && (
-          <Link href="/pricing" className="text-text underline underline-offset-4 hover:text-accent transition-colors">
+          <Link href="/pricing" className="link">
             {t.viewPricing}
           </Link>
         )}

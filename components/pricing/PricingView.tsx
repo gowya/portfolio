@@ -106,7 +106,7 @@ function OfferCard({ offer, from, unit, cta }: { offer: Offer; from: string; uni
         href={BOOKING_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className={`${offer.featured ? 'btn-primary' : 'btn-ghost'} w-fit mt-auto`}
+        className={`${offer.featured ? 'btn-primary' : 'btn-secondary'} w-fit mt-auto`}
       >
         {cta}
       </a>
