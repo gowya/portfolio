@@ -63,7 +63,7 @@ const image = h(
       { style: { fontSize: 20, fontWeight: 500, letterSpacing: 4, color: muted, marginBottom: 28 } },
       'MARGAUX FRANCILLARD',
     ),
-    h('div', { style: { fontFamily: 'Italiana', fontSize: 84, lineHeight: 1, whiteSpace: 'nowrap' } }, 'Product & System'),
+    h('div', { style: { fontFamily: 'Italiana', fontSize: 84, lineHeight: 1, whiteSpace: 'nowrap' } }, 'Senior Product'),
     h(
       'div',
       { style: { display: 'flex', alignItems: 'flex-end', marginBottom: 36 } },
@@ -76,8 +76,8 @@ const image = h(
     ),
     h(
       'div',
-      { style: { fontSize: 28, lineHeight: 1.4, color: rgb('text', 0.75), marginBottom: 40 } },
-      'Je repère où vos utilisateurs décrochent, repense le parcours et mesure qu’il convertit mieux.',
+      { style: { fontSize: 28, lineHeight: 1.4, color: rgb('text', 0.75), marginBottom: 40, maxWidth: 600 } },
+      'Je vous aide à créer votre SaaS, ou à améliorer celui que vous avez.',
     ),
     h(
       'div',
